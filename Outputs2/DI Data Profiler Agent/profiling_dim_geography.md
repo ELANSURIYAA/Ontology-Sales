@@ -1,0 +1,30 @@
+# Table Information
+
+| Field | Value |
+| --- | --- |
+| Database Name | PostgreSQL 16.15 |
+| Table Name | quotetobooking.dim_geography |
+
+# Column Summary
+
+| Column Name | Data Type | Nullable | Distinct Count | Null Count | Null % | Min | Max | Average |
+| --- | --- | --- | ---: | ---: | ---: | --- | --- | --- |
+| geography_key | integer | NO | 8 | 0 | 0.00 | 1 | 8 | 4.50 |
+| region | character varying | YES | 3 | 0 | 0.00 | Americas | EMEA | |
+| theater | character varying | YES | 8 | 0 | 0.00 | ANZ | US Commercial | |
+| country | character varying | YES | 8 | 0 | 0.00 | Australia | United States | |
+
+# Value Distribution Summary
+
+# Date Statistics
+
+| Column Name | Min Date | Max Date | Distinct Count |
+| --- | --- | --- | ---: |
+
+# Text Statistics
+
+| Column Name | Min Length | Max Length | Average Length |
+| --- | ---: | ---: | ---: |
+| country | 5 | 20 | 9.88 |
+| region | 4 | 8 | 5.00 |
+| theater | 3 | 15 | 9.00 |
