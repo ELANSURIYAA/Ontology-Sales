@@ -1,161 +1,93 @@
 ---
 title: Bookings to Customers
 type: relationship
-description: Links booking transactions to customer accounts
+description: Links booking transactions to customer dimension for customer-based analysis
 resource: relationships
-tags: [bookings, customers, many-to-one, relationship]
+tags: [okf, relationship, bookings, customer]
 timestamp: 2026-07-28T00:00:00Z
 ---
 
 # Bookings to Customers
 
-## Business Definition
+## Relationship Overview
 
-The Bookings to Customers relationship links individual booking transactions to customer accounts. This relationship enables analysis of booking performance by customer segment, industry, account tier, and headquarters location. It supports customer analytics, segmentation strategies, and account management.
-
----
-
-## Relationship Type
-
-**Many-to-one**
-
-Multiple booking transactions can be associated with the same customer account.
+This relationship links booking transactions to the customer dimension, enabling analysis of bookings by customer segment, industry, account tier, and headquarters location.
 
 ---
 
 ## Source Entity
 
-**[Bookings](../entities/bookings.md)**
-
-The fact table containing individual completed sales booking transactions.
+**Entity**: [Booking Transaction](../entities/booking-transaction.md)  
+**Dataset**: bookings  
+**Source Table**: quotetobooking.fact_bookings  
+**Join Column**: customer_key
 
 ---
 
 ## Target Entity
 
-**[Customers](../entities/customers.md)**
-
-The dimension table containing customer descriptive information.
-
----
-
-## Cardinality
-
-**Many Bookings : One Customer**
-
-- Each booking transaction references exactly one customer account
-- Multiple booking transactions can be associated with the same customer
-- Customer records can exist without associated bookings
+**Entity**: [Customer](../entities/customer.md)  
+**Dataset**: customers  
+**Source Table**: quotetobooking.dim_customer  
+**Join Column**: customer_key
 
 ---
 
-## Join Specification
+## Relationship Type
 
-### Left Join Key
-- **Field**: customer_key
-- **Entity**: Bookings
-- **Type**: Foreign Key
+**Cardinality**: Many-to-One  
+**Direction**: Booking Transaction → Customer
 
-### Right Join Key
-- **Field**: customer_key
-- **Entity**: Customers
-- **Type**: Primary Key
+---
 
-### Join Condition
-```sql
-bookings.customer_key = customers.customer_key
-```
+## Business Description
+
+Each booking transaction is associated with a specific customer organization that placed the order. Multiple booking transactions can be associated with the same customer, representing repeat purchases and ongoing business relationships.
 
 ---
 
 ## Technical Mapping
 
-**Source Table**: quotetobooking.fact_bookings
+**Join Condition**:
+```sql
+bookings.customer_key = customers.customer_key
+```
 
-**Target Table**: quotetobooking.dim_customer
-
-**Join Column**: customer_key
+**Referential Integrity**: Enforced - Each booking must reference a valid customer record
 
 ---
 
-## Business Purpose
+## Analytical Use Cases
 
-This relationship enables:
-
-- **Customer Segmentation**: Analyze booking performance by customer segment (Enterprise, Service Provider, Public Sector)
-- **Industry Analysis**: Track booking patterns by industry vertical
-- **Account Tier Analysis**: Evaluate performance by strategic account tier
-- **Geographic Analysis**: Analyze bookings by customer headquarters location
-- **Customer Lifetime Value**: Calculate total booking value per customer
-- **Customer Retention**: Track repeat booking behavior and customer loyalty
+1. **Customer Segmentation Analysis** - Analyze booking performance by market segment
+2. **Industry Analysis** - Compare performance across industry verticals
+3. **Account Tier Analysis** - Evaluate strategic vs standard account performance
+4. **Customer Revenue Analysis** - Measure revenue contribution by customer
+5. **Geographic Customer Analysis** - Analyze customer distribution by headquarters location
+6. **Customer Concentration** - Assess revenue concentration across customer base
 
 ---
 
 ## Related Measures
 
-All booking measures can be analyzed by customer attributes:
-- [Booking Count](../measures/booking-count.md)
-- [Total Booking Amount USD](../measures/total-booking-amount-usd.md)
-- [Total ACV USD](../measures/total-acv-usd.md)
-- [Total TCV USD](../measures/total-tcv-usd.md)
-- [Renewal Booking Amount USD](../measures/renewal-booking-amount-usd.md)
-- [Net New Booking Amount USD](../measures/net-new-booking-amount-usd.md)
+- [Total Booking Amount USD](../measures/total-booking-amount-usd.md) - Revenue by customer
+- [Booking Count](../measures/booking-count.md) - Transaction volume by customer
+- [Total ACV USD](../measures/total-acv-usd.md) - Annual contract value by customer
+- [Total TCV USD](../measures/total-tcv-usd.md) - Total contract value by customer
+- [Average Booking Value USD](../measures/average-booking-value-usd.md) - Average transaction size by customer
 
 ---
 
-## Related Concepts
+## Related Domains
 
-- [Customer Segment](../glossary/customer-segment.md)
-- [Booking Transaction](../glossary/booking-transaction.md)
-- [Geography Region](../glossary/geography-region.md)
-
----
-
-## Business Rules
-
-1. **Mandatory Relationship**: Every booking must reference a valid customer
-2. **Referential Integrity**: customer_key in bookings must exist in customers dimension
-3. **One Customer per Booking**: Each booking references exactly one customer account
-4. **Customer Independence**: Customers can exist without bookings (prospect accounts)
+- [Customer Management](../domains/customer-management.md) - Primary domain for customer analytics
+- [Sales Analytics](../domains/sales-analytics.md) - Booking transaction analysis
+- [Revenue Management](../domains/revenue-management.md) - Revenue by customer
 
 ---
 
-## Usage Examples
+## Navigation
 
-### Customer Segment Analysis
-```sql
-SELECT 
-    customers.segment,
-    COUNT(bookings.booking_id) as booking_count,
-    SUM(bookings.booking_amount_usd) as total_booking_amount
-FROM bookings
-JOIN customers ON bookings.customer_key = customers.customer_key
-GROUP BY customers.segment
-```
-
-### Top Customers Analysis
-```sql
-SELECT 
-    customers.customer_name,
-    SUM(bookings.booking_amount_usd) as total_booking_amount
-FROM bookings
-JOIN customers ON bookings.customer_key = customers.customer_key
-GROUP BY customers.customer_name
-ORDER BY total_booking_amount DESC
-LIMIT 10
-```
-
----
-
-## Data Quality Rules
-
-- customer_key in bookings must not be null
-- customer_key in bookings must reference valid customer_key in customers
-- No orphaned bookings without customer references
-- Customer dimension must be populated before booking transactions
-
----
-
-## Related Domain
-
-[Sales Bookings and Revenue Analytics](../domains/sales-bookings-and-revenue-analytics.md)
+- [← Back to Relationships Index](./index.md)
+- [View Source Entity: Booking Transaction →](../entities/booking-transaction.md)
+- [View Target Entity: Customer →](../entities/customer.md)
