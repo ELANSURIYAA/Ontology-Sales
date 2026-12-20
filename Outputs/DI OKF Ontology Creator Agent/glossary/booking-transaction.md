@@ -1,9 +1,9 @@
 ---
 title: Booking Transaction
 type: glossary
-description: A completed sales transaction representing the commitment to purchase products or services
+description: Completed sales booking event representing a finalized sales transaction
 resource: glossary
-tags: [booking, transaction, sales]
+tags: [okf, glossary, booking, transaction, sales, event]
 timestamp: 2026-07-28T00:00:00Z
 ---
 
@@ -11,34 +11,25 @@ timestamp: 2026-07-28T00:00:00Z
 
 ## Business Definition
 
-A Booking Transaction is a completed sales transaction that represents a customer's commitment to purchase products or services. Each booking transaction is recorded at the order line level and captures the financial details, quantities, pricing, and dimensional attributes associated with the sale.
+A Booking Transaction represents a completed sales booking event. It is a finalized sales transaction that has been recorded in the system, capturing the sale of products or services to a customer along with all associated financial measures and dimensional context.
 
 ---
 
 ## Business Meaning
 
-Booking transactions are the fundamental unit of analysis in the sales bookings and revenue analytics model. They represent confirmed sales that have been processed and recorded in the system, as opposed to quotes or opportunities that may not materialize into actual revenue.
-
-Each booking transaction includes:
-- Unique transaction identifier
-- Sales order reference
-- Customer information
-- Product or service details
-- Quantity and pricing
-- Discount information
-- Contract terms
-- Geographic and temporal attributes
-- Sales representative assignment
-- Partner involvement
+A Booking Transaction signifies:
+- A completed sales event
+- Revenue recognition point
+- Commitment from customer to purchase
+- Basis for revenue reporting and analysis
+- Foundation for sales performance measurement
 
 ---
 
 ## Technical Mapping
 
-**Source Entity**: [Bookings](../entities/bookings.md)
-
-**Source Table**: quotetobooking.fact_bookings
-
+**Source Entity**: [Booking Transaction](../entities/booking-transaction.md)  
+**Source Table**: quotetobooking.fact_bookings  
 **Primary Key**: booking_id
 
 ---
@@ -47,68 +38,80 @@ Each booking transaction includes:
 
 - Booking
 - Sales Booking
-- Booking Record
-- Booking Line
-- Order Line
+- Completed Booking
+- Booking Event
+- Sales Transaction
 
 ---
 
 ## Related Concepts
 
-- [Sales Order](./sales-order.md) - Container for one or more booking transactions
-- [Booking Amount](./booking-amount.md) - Revenue value of the booking
-- [Annual Contract Value](./annual-contract-value.md) - Annualized value of the booking
-- [Total Contract Value](./total-contract-value.md) - Total value over contract term
 - [Renewal](./renewal.md) - Type of booking transaction
 - [Net New Business](./net-new-business.md) - Type of booking transaction
+- [ACV](./acv.md) - Financial measure of booking
+- [TCV](./tcv.md) - Financial measure of booking
 
 ---
 
-## Related Entities
+## Characteristics
 
-- [Bookings](../entities/bookings.md) - Fact table containing booking transactions
-- [Customers](../entities/customers.md) - Customer associated with the booking
-- [Products](../entities/products.md) - Product or service booked
-- [Partners](../entities/partners.md) - Partner involved in the booking
-- [Sales Representatives](../entities/sales-representatives.md) - Sales rep responsible for the booking
-- [Contracts](../entities/contracts.md) - Contract terms for the booking
-- [Dates](../entities/dates.md) - Date of the booking transaction
-
----
-
-## Related Measures
-
-- [Booking Count](../measures/booking-count.md) - Count of booking transactions
-- [Total Booking Amount USD](../measures/total-booking-amount-usd.md) - Total revenue from bookings
-- [Average Booking Value USD](../measures/average-booking-value-usd.md) - Average value per booking
-
----
-
-## Usage Context
-
-Booking transactions are used for:
-- Revenue tracking and reporting
-- Sales performance analysis
-- Quota attainment measurement
-- Commission calculations
-- Forecasting and planning
-- Customer behavior analysis
-- Product performance evaluation
-- Channel effectiveness assessment
+A Booking Transaction includes:
+- Unique booking identifier
+- Order number and line number
+- Customer information
+- Product information
+- Partner and channel information
+- Geographic territory
+- Sales representative
+- Contract terms
+- Financial measures (booking amount, ACV, TCV)
+- Quantity and pricing details
+- Booking date
 
 ---
 
 ## Business Rules
 
-1. Each booking transaction must have a unique booking_id
-2. Booking transactions are recorded at the order line level
-3. Each booking references exactly one customer, product, partner, sales rep, contract, geography, and date
-4. Booking amounts must be non-negative
-5. Booking transactions are immutable once recorded
+1. Each booking transaction must have a unique identifier
+2. Booking transactions represent completed bookings only
+3. Each booking is associated with a specific date
+4. Each booking references valid dimension records
+5. Booking amounts are recorded in US dollars
 6. Each booking is classified as either renewal or net new business
 
 ---
 
-## Related Domain
+## Lifecycle
 
-[Sales Bookings and Revenue Analytics](../domains/sales-bookings-and-revenue-analytics.md)
+1. **Quote** - Initial pricing and proposal
+2. **Order** - Customer commitment to purchase
+3. **Booking** - Completed transaction recorded in system
+4. **Revenue Recognition** - Financial accounting of booking
+
+---
+
+## Usage Context
+
+Booking Transactions are used for:
+- Sales performance measurement
+- Revenue reporting and analysis
+- Quota attainment tracking
+- Commission calculation
+- Pipeline conversion analysis
+- Trend analysis and forecasting
+
+---
+
+## Related Domains
+
+- [Sales Analytics](../domains/sales-analytics.md) - Core sales booking analysis
+- [Revenue Management](../domains/revenue-management.md) - Financial metrics and revenue
+
+---
+
+## Navigation
+
+- [← Back to Glossary Index](./index.md)
+- [View Related Entity: Booking Transaction →](../entities/booking-transaction.md)
+- [View Related Concepts: Renewal →](./renewal.md)
+- [View Related Concepts: Net New Business →](./net-new-business.md)
