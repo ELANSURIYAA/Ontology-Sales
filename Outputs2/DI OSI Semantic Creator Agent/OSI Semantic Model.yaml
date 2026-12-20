@@ -1,0 +1,322 @@
+version: "1.0"
+semantic_model:
+  - name: fourth_coffee_sales_semantic_model
+    description: Semantic model for Fourth Coffee sales, customer, product, store, supplier, and inbound shipment analysis derived from the validated data dictionary, business glossary, and documented foreign key relationships.
+    ai_context:
+      instructions: >
+        Use this semantic model for Fourth Coffee retail sales and inbound shipment analysis.
+        Sales orders are recorded at the order grain in the orders dataset, while order_items represents order line detail.
+        Shipments are recorded at the shipment grain in the shipments dataset, while shipment_items represents shipment line detail.
+        Use order_timestamp, customer_join_date, store_open_date, shipment_dispatch_date, and shipment_arrival_date for time-based analysis.
+        Use order_total_amount as the order-level revenue measure and line_revenue_amount for line-level sales analysis.
+        Use shipped_quantity and shipment_weight for inbound logistics analysis.
+    datasets:
+      - name: customers
+        description: A person enrolled in Fourth Coffee's customer base who makes purchases and may participate in the loyalty program.
+        source: fourth_coffee.customers
+        primary_key:
+          - customer_id
+        fields:
+          - name: customer_id
+            description: Unique identifier assigned to each customer.
+          - name: customer_name
+            description: Full name of the customer.
+            source: name
+          - name: customer_email_address
+            description: Unique email address used to contact and identify the customer.
+            source: email
+          - name: loyalty_tier
+            description: Membership level of the customer in the loyalty program, such as Bronze, Silver, Gold, or Platinum.
+          - name: customer_join_date
+            description: Date when the customer joined the customer program or was first registered.
+            source: join_date
+            dimension:
+              is_time: true
+          - name: lifetime_customer_spend
+            description: Total amount the customer has spent across all purchases.
+            source: total_spend
+      - name: orders
+        description: A customer purchase transaction recorded at a store, including payment and fulfillment status.
+        source: fourth_coffee.orders
+        primary_key:
+          - order_id
+        fields:
+          - name: order_id
+            description: Unique identifier assigned to each sales order.
+          - name: customer_id
+            description: Identifier of the customer who placed the order.
+          - name: store_id
+            description: Identifier of the store where the order was placed.
+          - name: order_timestamp
+            description: Date and time when the order was created or recorded.
+            source: timestamp
+            dimension:
+              is_time: true
+          - name: order_total_amount
+            description: Total monetary amount charged for the order.
+            source: total
+          - name: order_status
+            description: Current processing state of the order, such as placed, processing, completed, cancelled, or refunded.
+            source: status
+          - name: payment_method
+            description: Method used by the customer to pay for the order, such as cash, card, UPI, wallet, or gift card.
+      - name: order_items
+        description: An individual product entry within a sales order showing quantity and selling price.
+        source: fourth_coffee.order_items
+        primary_key:
+          - order_id
+          - product_id
+        fields:
+          - name: order_id
+            description: Identifier of the sales order containing the line item.
+          - name: product_id
+            description: Identifier of the product sold in the order line item.
+          - name: ordered_quantity
+            description: Number of units of the product included in the order line item.
+            source: quantity
+          - name: unit_selling_price
+            description: Selling price per unit of the product at the time of the order.
+            source: unit_price
+      - name: products
+        description: An item offered by Fourth Coffee for sale, including beverages, coffee beans, pastries, tea, and merchandise.
+        source: fourth_coffee.products
+        primary_key:
+          - product_id
+        fields:
+          - name: product_id
+            description: Unique identifier assigned to each product.
+          - name: product_name
+            description: Display name of the product.
+            source: name
+          - name: product_category
+            description: Business classification of the product, such as beverage, coffee beans, tea, pastry, merchandise, or other.
+            source: category
+          - name: standard_product_price
+            description: Standard selling price of the product.
+            source: price
+          - name: product_origin
+            description: Geographic origin associated with the product, typically used for sourced items such as coffee or tea.
+            source: origin
+          - name: organic_product_indicator
+            description: Indicates whether the product is certified or marketed as organic.
+            source: is_organic
+          - name: supplier_id
+            description: Identifier of the supplier providing the product.
+      - name: shipments
+        description: A delivery sent from a supplier to a store containing products for replenishment or operational use.
+        source: fourth_coffee.shipments
+        primary_key:
+          - shipment_id
+        fields:
+          - name: shipment_id
+            description: Unique identifier assigned to each shipment.
+          - name: supplier_id
+            description: Identifier of the supplier that dispatched the shipment.
+          - name: store_id
+            description: Identifier of the destination store receiving the shipment.
+          - name: shipment_dispatch_date
+            description: Date when the shipment left the supplier location.
+            source: dispatch_date
+            dimension:
+              is_time: true
+          - name: shipment_arrival_date
+            description: Date when the shipment arrived at the destination store.
+            source: arrival_date
+            dimension:
+              is_time: true
+          - name: shipment_status
+            description: Current movement or delivery state of the shipment, such as preparing, dispatched, in transit, delivered, or cancelled.
+            source: status
+          - name: shipment_weight
+            description: Total recorded weight of the shipment.
+            source: weight
+      - name: shipment_items
+        description: An individual product entry within a shipment showing the quantity delivered.
+        source: fourth_coffee.shipment_items
+        primary_key:
+          - shipment_id
+          - product_id
+        fields:
+          - name: shipment_id
+            description: Identifier of the shipment containing the line item.
+          - name: product_id
+            description: Identifier of the product included in the shipment line item.
+          - name: shipped_quantity
+            description: Number of units of the product included in the shipment line item.
+            source: quantity
+      - name: stores
+        description: A physical Fourth Coffee retail location where customer orders are placed and fulfilled.
+        source: fourth_coffee.stores
+        primary_key:
+          - store_id
+        fields:
+          - name: store_id
+            description: Unique identifier assigned to each store.
+          - name: store_name
+            description: Business name of the store location.
+            source: name
+          - name: store_city
+            description: City where the store is located.
+            source: city
+          - name: store_state
+            description: State or region where the store is located.
+            source: state
+          - name: store_open_date
+            description: Date when the store began operations.
+            source: open_date
+            dimension:
+              is_time: true
+          - name: store_capacity
+            description: Operational or seating capacity of the store.
+            source: capacity
+      - name: suppliers
+        description: An external organization that provides products or materials to Fourth Coffee stores.
+        source: fourth_coffee.suppliers
+        primary_key:
+          - supplier_id
+        fields:
+          - name: supplier_id
+            description: Unique identifier assigned to each supplier.
+          - name: supplier_name
+            description: Business name of the supplier organization.
+            source: name
+          - name: supplier_country
+            description: Country where the supplier is based.
+            source: country
+          - name: supplier_certification
+            description: Sustainability or trade certification associated with the supplier, such as organic or fair trade.
+            source: certification
+          - name: supplier_rating
+            description: Business performance or quality rating assigned to the supplier.
+            source: rating
+    relationships:
+      - name: orders_to_customers
+        left_dataset: orders
+        right_dataset: customers
+        relationship_type: many_to_one
+        join:
+          left:
+            - customer_id
+          right:
+            - customer_id
+      - name: orders_to_stores
+        left_dataset: orders
+        right_dataset: stores
+        relationship_type: many_to_one
+        join:
+          left:
+            - store_id
+          right:
+            - store_id
+      - name: order_items_to_orders
+        left_dataset: order_items
+        right_dataset: orders
+        relationship_type: many_to_one
+        join:
+          left:
+            - order_id
+          right:
+            - order_id
+      - name: order_items_to_products
+        left_dataset: order_items
+        right_dataset: products
+        relationship_type: many_to_one
+        join:
+          left:
+            - product_id
+          right:
+            - product_id
+      - name: products_to_suppliers
+        left_dataset: products
+        right_dataset: suppliers
+        relationship_type: many_to_one
+        join:
+          left:
+            - supplier_id
+          right:
+            - supplier_id
+      - name: shipments_to_suppliers
+        left_dataset: shipments
+        right_dataset: suppliers
+        relationship_type: many_to_one
+        join:
+          left:
+            - supplier_id
+          right:
+            - supplier_id
+      - name: shipments_to_stores
+        left_dataset: shipments
+        right_dataset: stores
+        relationship_type: many_to_one
+        join:
+          left:
+            - store_id
+          right:
+            - store_id
+      - name: shipment_items_to_shipments
+        left_dataset: shipment_items
+        right_dataset: shipments
+        relationship_type: many_to_one
+        join:
+          left:
+            - shipment_id
+          right:
+            - shipment_id
+      - name: shipment_items_to_products
+        left_dataset: shipment_items
+        right_dataset: products
+        relationship_type: many_to_one
+        join:
+          left:
+            - product_id
+          right:
+            - product_id
+    metrics:
+      - name: order_count
+        description: Count of sales orders.
+        expression:
+          dialects:
+            - dialect: ANSI_SQL
+              expression: COUNT(orders.order_id)
+      - name: total_order_amount
+        description: Total monetary amount charged across sales orders.
+        expression:
+          dialects:
+            - dialect: ANSI_SQL
+              expression: SUM(orders.order_total_amount)
+      - name: average_order_value
+        description: Average monetary amount charged per sales order.
+        expression:
+          dialects:
+            - dialect: ANSI_SQL
+              expression: AVG(orders.order_total_amount)
+      - name: total_ordered_quantity
+        description: Total units included across all sales order line items.
+        expression:
+          dialects:
+            - dialect: ANSI_SQL
+              expression: SUM(order_items.ordered_quantity)
+      - name: line_revenue_amount
+        description: Total sales value calculated from ordered quantity multiplied by unit selling price.
+        expression:
+          dialects:
+            - dialect: ANSI_SQL
+              expression: SUM(order_items.ordered_quantity * order_items.unit_selling_price)
+      - name: shipment_count
+        description: Count of inbound shipments.
+        expression:
+          dialects:
+            - dialect: ANSI_SQL
+              expression: COUNT(shipments.shipment_id)
+      - name: total_shipment_weight
+        description: Total recorded weight across inbound shipments.
+        expression:
+          dialects:
+            - dialect: ANSI_SQL
+              expression: SUM(shipments.shipment_weight)
+      - name: total_shipped_quantity
+        description: Total units included across all shipment line items.
+        expression:
+          dialects:
+            - dialect: ANSI_SQL
+              expression: SUM(shipment_items.shipped_quantity)
