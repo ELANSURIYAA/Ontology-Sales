@@ -3,7 +3,7 @@ title: Route to Market
 type: glossary
 description: Sales channel path through which products or services are sold to customers
 resource: glossary
-tags: [route-to-market, channel, distribution]
+tags: [okf, glossary, route-to-market, channel, distribution, partner]
 timestamp: 2026-07-28T00:00:00Z
 ---
 
@@ -11,35 +11,27 @@ timestamp: 2026-07-28T00:00:00Z
 
 ## Business Definition
 
-Route to Market is the sales channel path through which products or services are sold to customers. It represents the distribution strategy and channel model used to reach end customers.
+Route to Market represents the sales channel path through which products or services are sold to customers. It defines the distribution strategy and channel structure used to reach end customers, including direct sales and various partner channel models.
 
 ---
 
 ## Business Meaning
 
-Route to Market is used to:
-- Define how products reach customers
-- Support channel strategy and optimization
-- Enable route-specific performance analysis
-- Guide channel investment decisions
-- Optimize distribution efficiency
-- Support pricing and margin strategies by channel
-
-Common routes to market include:
-- **Direct Sales**: Company sales force selling directly to customers
-- **Two-Tier Distribution**: Manufacturer → Distributor → Reseller → Customer
-- **One-Tier Distribution**: Manufacturer → Reseller → Customer
-- **Online/E-commerce**: Direct online sales channel
-- **Partner-Led**: Partners drive the entire sales process
-- **Hybrid**: Combination of direct and indirect channels
+Route to Market indicates:
+- Distribution channel strategy
+- Partner involvement in sales process
+- Sales channel structure
+- Go-to-market approach
+- Channel economics and margins
+- Market coverage strategy
 
 ---
 
 ## Technical Mapping
 
-**Source Entity**: [Partners](../entities/partners.md)
-
-**Source Field**: route_to_market
+**Source Entity**: [Partner](../entities/partner.md)  
+**Source Field**: route_to_market  
+**Data Type**: String
 
 ---
 
@@ -47,56 +39,97 @@ Common routes to market include:
 
 - Channel Path
 - Distribution Channel
-- Sales Channel
 - Go-to-Market Route
-- Channel Model
+- Sales Channel
+- Channel Strategy
 
 ---
 
 ## Related Concepts
 
-- [Partner Type](./partner-type.md) - Classification of partners in the route
-- [Booking Transaction](./booking-transaction.md) - Transactions analyzed by route to market
+- [Partner](../entities/partner.md) - Partner entity containing route to market
+- [Partner Management](../domains/partner-management.md) - Domain managing channel strategy
 
 ---
 
-## Related Entities
+## Route to Market Types
 
-- [Partners](../entities/partners.md) - Contains route to market classification
+### Direct
+- **Direct Sales** - Company sells directly to end customer
+- **Inside Sales** - Direct sales via phone/online
+- **Field Sales** - Direct sales via field representatives
+
+### Indirect (Partner Channels)
+- **One-Tier** - Direct reseller to end customer
+- **Two-Tier** - Distributor to reseller to end customer
+- **OEM** - Original equipment manufacturer partnership
+- **Marketplace** - Online marketplace platform
+- **Systems Integrator** - SI partner-led sales
 
 ---
 
-## Related Measures
+## Business Rules
 
-All booking measures can be analyzed by route to market:
-- [Total Booking Amount USD](../measures/total-booking-amount-usd.md)
-- [Booking Count](../measures/booking-count.md)
-- [Average Discount Percentage](../measures/average-discount-pct.md)
+1. Route to market defines the channel path for each transaction
+2. Different routes may have different pricing and margin structures
+3. Partner type and route to market are related but distinct concepts
+4. Route to market affects sales cycle and customer relationship
+5. Multiple routes to market may exist within a single organization
+
+---
+
+## Channel Structure Examples
+
+**Two-Tier Distribution**:
+```
+Vendor → Distributor → Reseller → End Customer
+```
+
+**One-Tier Distribution**:
+```
+Vendor → Reseller → End Customer
+```
+
+**Direct**:
+```
+Vendor → End Customer
+```
 
 ---
 
 ## Usage Context
 
 Route to Market is used for:
-- Channel strategy development
-- Distribution efficiency analysis
-- Channel mix optimization
-- Margin and pricing management
+- Channel strategy planning
+- Partner program design
+- Pricing and margin management
+- Market coverage analysis
 - Channel conflict management
-- Market coverage planning
-- Channel investment allocation
+- Revenue attribution
 
 ---
 
-## Business Rules
+## Impact on Business
 
-1. Each booking transaction is associated with a route to market
-2. Route to market reflects the actual channel path used
-3. Route classification is standardized across the organization
-4. Multiple routes may be used for different products or segments
+Different routes to market affect:
+- **Pricing** - Channel margins and discounts
+- **Speed** - Sales cycle length
+- **Control** - Customer relationship ownership
+- **Cost** - Cost of sales and distribution
+- **Reach** - Market coverage and penetration
 
 ---
 
-## Related Domain
+## Related Domains
 
-[Sales Bookings and Revenue Analytics](../domains/sales-bookings-and-revenue-analytics.md)
+- [Partner Management](../domains/partner-management.md) - Channel partner and route-to-market management
+- [Sales Analytics](../domains/sales-analytics.md) - Channel performance analysis
+- [Revenue Management](../domains/revenue-management.md) - Revenue by channel
+
+---
+
+## Navigation
+
+- [← Back to Glossary Index](./index.md)
+- [View Related Entity: Partner →](../entities/partner.md)
+- [View Related Domain: Partner Management →](../domains/partner-management.md)
