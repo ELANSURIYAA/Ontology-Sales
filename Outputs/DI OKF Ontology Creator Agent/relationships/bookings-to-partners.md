@@ -1,160 +1,94 @@
 ---
 title: Bookings to Partners
 type: relationship
-description: Links booking transactions to sales partners
+description: Links booking transactions to partner dimension for channel-based analysis
 resource: relationships
-tags: [bookings, partners, many-to-one, relationship, channel]
+tags: [okf, relationship, bookings, partner, channel]
 timestamp: 2026-07-28T00:00:00Z
 ---
 
 # Bookings to Partners
 
-## Business Definition
+## Relationship Overview
 
-The Bookings to Partners relationship links individual booking transactions to sales partners involved in fulfilling customer bookings. This relationship enables analysis of booking performance by partner type, partner tier, and route to market, supporting channel strategy optimization and partner performance management.
-
----
-
-## Relationship Type
-
-**Many-to-one**
-
-Multiple booking transactions can be associated with the same sales partner.
+This relationship links booking transactions to the partner dimension, enabling analysis of bookings by partner type, partner tier, and route-to-market channel.
 
 ---
 
 ## Source Entity
 
-**[Bookings](../entities/bookings.md)**
-
-The fact table containing individual completed sales booking transactions.
+**Entity**: [Booking Transaction](../entities/booking-transaction.md)  
+**Dataset**: bookings  
+**Source Table**: quotetobooking.fact_bookings  
+**Join Column**: partner_key
 
 ---
 
 ## Target Entity
 
-**[Partners](../entities/partners.md)**
-
-The dimension table containing sales partner information.
-
----
-
-## Cardinality
-
-**Many Bookings : One Partner**
-
-- Each booking transaction references exactly one partner record
-- Multiple booking transactions can be associated with the same partner
-- Partner records can exist without associated bookings
+**Entity**: [Partner](../entities/partner.md)  
+**Dataset**: partners  
+**Source Table**: quotetobooking.dim_partner  
+**Join Column**: partner_key
 
 ---
 
-## Join Specification
+## Relationship Type
 
-### Left Join Key
-- **Field**: partner_key
-- **Entity**: Bookings
-- **Type**: Foreign Key
+**Cardinality**: Many-to-One  
+**Direction**: Booking Transaction → Partner
 
-### Right Join Key
-- **Field**: partner_key
-- **Entity**: Partners
-- **Type**: Primary Key
+---
 
-### Join Condition
-```sql
-bookings.partner_key = partners.partner_key
-```
+## Business Description
+
+Each booking transaction is associated with a specific sales partner that facilitated the transaction. Multiple booking transactions can be associated with the same partner. This relationship enables channel partner performance analysis and route-to-market effectiveness evaluation.
 
 ---
 
 ## Technical Mapping
 
-**Source Table**: quotetobooking.fact_bookings
+**Join Condition**:
+```sql
+bookings.partner_key = partners.partner_key
+```
 
-**Target Table**: quotetobooking.dim_partner
-
-**Join Column**: partner_key
+**Referential Integrity**: Enforced - Each booking must reference a valid partner record
 
 ---
 
-## Business Purpose
+## Analytical Use Cases
 
-This relationship enables:
-
-- **Partner Type Analysis**: Analyze booking performance by partner type (distributor, reseller, systems integrator, direct)
-- **Partner Tier Analysis**: Track performance by partner program tier
-- **Route to Market Analysis**: Evaluate effectiveness of different sales channels
-- **Partner Performance**: Rank partners by booking contribution
-- **Channel Strategy**: Optimize channel mix and partner investments
-- **Partner Development**: Identify high-performing partners for strategic relationships
+1. **Partner Performance Analysis** - Measure revenue and booking contribution by partner
+2. **Partner Type Analysis** - Compare performance across distributor, reseller, and systems integrator channels
+3. **Partner Tier Analysis** - Evaluate performance by partner program tier
+4. **Route-to-Market Analysis** - Assess effectiveness of different sales channels
+5. **Partner Mix Analysis** - Analyze composition of partner portfolio
+6. **Channel Strategy Analysis** - Evaluate direct vs indirect channel performance
+7. **Partner Productivity** - Measure average booking value and transaction volume by partner
 
 ---
 
 ## Related Measures
 
-All booking measures can be analyzed by partner attributes:
-- [Booking Count](../measures/booking-count.md)
-- [Total Booking Amount USD](../measures/total-booking-amount-usd.md)
-- [Total ACV USD](../measures/total-acv-usd.md)
-- [Total TCV USD](../measures/total-tcv-usd.md)
-- [Average Discount Percentage](../measures/average-discount-pct.md)
+- [Total Booking Amount USD](../measures/total-booking-amount-usd.md) - Revenue by partner
+- [Booking Count](../measures/booking-count.md) - Transaction volume by partner
+- [Total ACV USD](../measures/total-acv-usd.md) - Annual contract value by partner
+- [Total TCV USD](../measures/total-tcv-usd.md) - Total contract value by partner
+- [Average Booking Value USD](../measures/average-booking-value-usd.md) - Average transaction size by partner
 
 ---
 
-## Related Concepts
+## Related Domains
 
-- [Partner Type](../glossary/partner-type.md)
-- [Route to Market](../glossary/route-to-market.md)
-- [Booking Transaction](../glossary/booking-transaction.md)
-
----
-
-## Business Rules
-
-1. **Mandatory Relationship**: Every booking must reference a valid partner
-2. **Referential Integrity**: partner_key in bookings must exist in partners dimension
-3. **One Partner per Booking**: Each booking references exactly one partner record
-4. **Partner Independence**: Partners can exist without bookings (registered partners)
+- [Partner Management](../domains/partner-management.md) - Primary domain for partner analytics
+- [Sales Analytics](../domains/sales-analytics.md) - Booking transaction analysis
+- [Revenue Management](../domains/revenue-management.md) - Revenue by partner and channel
 
 ---
 
-## Usage Examples
+## Navigation
 
-### Partner Type Analysis
-```sql
-SELECT 
-    partners.partner_type,
-    COUNT(bookings.booking_id) as booking_count,
-    SUM(bookings.booking_amount_usd) as total_booking_amount
-FROM bookings
-JOIN partners ON bookings.partner_key = partners.partner_key
-GROUP BY partners.partner_type
-```
-
-### Top Partners Analysis
-```sql
-SELECT 
-    partners.partner_name,
-    SUM(bookings.booking_amount_usd) as total_booking_amount
-FROM bookings
-JOIN partners ON bookings.partner_key = partners.partner_key
-GROUP BY partners.partner_name
-ORDER BY total_booking_amount DESC
-LIMIT 10
-```
-
----
-
-## Data Quality Rules
-
-- partner_key in bookings must not be null
-- partner_key in bookings must reference valid partner_key in partners
-- No orphaned bookings without partner references
-- Partner dimension must be populated before booking transactions
-
----
-
-## Related Domain
-
-[Sales Bookings and Revenue Analytics](../domains/sales-bookings-and-revenue-analytics.md)
+- [← Back to Relationships Index](./index.md)
+- [View Source Entity: Booking Transaction →](../entities/booking-transaction.md)
+- [View Target Entity: Partner →](../entities/partner.md)
