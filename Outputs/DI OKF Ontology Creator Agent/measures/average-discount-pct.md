@@ -1,146 +1,79 @@
 ---
-title: Average Discount Percentage
+title: Average Discount Pct
 type: measure
-description: Average discount applied to booked items or services, stored as a fractional percentage
+description: Average discount applied to booked items or services as a fractional percentage
 resource: measures
-tags: [discount, pricing, metric, percentage]
+tags: [okf, measure, pricing, discount, percentage]
 timestamp: 2026-07-28T00:00:00Z
 ---
 
-# Average Discount Percentage
+# Average Discount Pct
 
 ## Business Definition
 
-Average Discount Percentage represents the average discount applied to booked items or services, stored as a fractional percentage of list price. This measure provides insight into pricing strategies, discount trends, and pricing effectiveness across all dimensions.
+Average Discount Pct measures the average discount applied to booked items or services, stored as a fractional percentage of list price. It provides insight into pricing and discounting patterns across transactions.
 
 ---
 
 ## Formula
 
-**Expression**: AVG(bookings.discount_pct)
-
-**Dialect**: ANSI_SQL
-
-**Aggregation Type**: AVG
+```sql
+AVG(bookings.discount_pct)
+```
 
 ---
 
-## Business Purpose
+## Aggregation
 
-This measure enables:
-
-- **Pricing Strategy Analysis**: Monitor discount trends and pricing effectiveness
-- **Margin Management**: Track discount impact on profit margins
-- **Competitive Analysis**: Compare discount levels across segments and products
-- **Sales Behavior**: Analyze sales representative discount patterns
-- **Channel Analysis**: Evaluate discount levels by partner and route to market
-- **Negotiation Insights**: Understand discount patterns by customer segment and deal size
+**Type**: Average  
+**Aggregation Method**: Average of discount percentages  
+**Format**: Fractional percentage (0.10 = 10%)  
+**Additive**: No - Cannot be summed across dimensions
 
 ---
 
 ## Related Entities
 
-**Primary Entity**: [Bookings](../entities/bookings.md)
-
-**Dimensional Analysis**: This measure can be analyzed across all dimension entities:
-- [Customers](../entities/customers.md) - Discount by customer segment, industry, account tier
-- [Products](../entities/products.md) - Discount by product family, technology domain, offer type
-- [Partners](../entities/partners.md) - Discount by partner type, tier, route to market
-- [Geographies](../entities/geographies.md) - Discount by region, theater, country
-- [Sales Representatives](../entities/sales-representatives.md) - Discount by sales role, team, segment
-- [Contracts](../entities/contracts.md) - Discount by contract type, term, coverage level
-- [Dates](../entities/dates.md) - Discount by fiscal year, quarter, month
+**Primary Entity**: [Booking Transaction](../entities/booking-transaction.md)  
+**Source Field**: discount_pct
 
 ---
 
-## Related Concepts
+## Related Domains
 
-- [Discount Percentage](../glossary/discount-percentage.md)
-- [Booking Amount](../glossary/booking-amount.md)
-- [Booking Transaction](../glossary/booking-transaction.md)
-
----
-
-## Calculation Logic
-
-The measure calculates the average of the discount_pct field from all booking records. The discount percentage is stored as a fractional value where:
-- 0.00 = 0% discount (no discount)
-- 0.15 = 15% discount
-- 0.25 = 25% discount
-
-The booking amount is calculated as:
-```
-booking_amount_usd = quantity × unit_list_price_usd × (1 - discount_pct)
-```
-
----
-
-## Usage Examples
-
-### Average Discount by Fiscal Quarter
-```sql
-SELECT 
-    dates.fiscal_year,
-    dates.fiscal_quarter,
-    AVG(bookings.discount_pct) as avg_discount_pct
-FROM bookings
-JOIN dates ON bookings.date_key = dates.date_key
-GROUP BY dates.fiscal_year, dates.fiscal_quarter
-```
-
-### Average Discount by Product Family
-```sql
-SELECT 
-    products.product_family,
-    AVG(bookings.discount_pct) as avg_discount_pct
-FROM bookings
-JOIN products ON bookings.product_key = products.product_key
-GROUP BY products.product_family
-ORDER BY avg_discount_pct DESC
-```
+- [Product Management](../domains/product-management.md) - Product pricing analysis
+- [Sales Analytics](../domains/sales-analytics.md) - Discount pattern analysis
 
 ---
 
 ## Business Rules
 
-1. **Fractional Representation**: Discount is stored as a decimal between 0 and 1
-2. **Valid Range**: Discount percentage must be between 0 (no discount) and 1 (100% discount)
-3. **Average Calculation**: Simple average across all booking transactions
-4. **Display Format**: Typically displayed as percentage (multiply by 100 for reporting)
+1. Calculates the average of discount_pct field from booking transactions
+2. Discount percentage is stored as a fractional value (0.10 = 10% discount)
+3. Cannot be summed across dimensions (non-additive)
+4. Represents average discount rate, not total discount amount
+
+---
+
+## Analytical Use Cases
+
+1. **Discount Analysis** - Track average discount rates over time
+2. **Pricing Strategy** - Evaluate discounting patterns by dimension
+3. **Product Pricing** - Analyze discount rates by product
+4. **Customer Pricing** - Compare discount rates across customer segments
+5. **Sales Rep Analysis** - Evaluate discounting behavior by sales rep
 
 ---
 
 ## Related Measures
 
-- [Total Booking Amount USD](./total-booking-amount-usd.md) - Net revenue after discounts
-- [Average Selling Price USD](./average-selling-price-usd.md) - Average price per unit after discounts
-- [Total Quantity](./total-quantity.md) - Total units sold
+- [Average Selling Price USD](./average-selling-price-usd.md) - Average price after discounts
+- [Total Booking Amount USD](./total-booking-amount-usd.md) - Revenue after discounts
 
 ---
 
-## Derived Metrics
+## Navigation
 
-### Weighted Average Discount
-```
-SUM(discount_pct × booking_amount_usd) / SUM(booking_amount_usd)
-```
-
-### Discount Impact on Revenue
-```
-SUM(quantity × unit_list_price_usd × discount_pct)
-```
-
----
-
-## Data Quality Considerations
-
-- Ensure discount_pct is between 0 and 1
-- Verify discount_pct is not null (use 0 for no discount)
-- Confirm discount calculation is consistent with booking amount
-- Validate discount levels are within approved ranges
-
----
-
-## Related Domain
-
-[Sales Bookings and Revenue Analytics](../domains/sales-bookings-and-revenue-analytics.md)
+- [← Back to Measures Index](./index.md)
+- [← Back to Metrics Catalog](../metrics.md)
+- [View Related Entity →](../entities/booking-transaction.md)
