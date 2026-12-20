@@ -1,64 +1,139 @@
 ---
 title: Theater
 type: glossary
-description: Intermediate sales territory grouping within a region
+description: Intermediate sales territory grouping within a geographic region
 resource: glossary
-tags: [theater, territory, geography]
-timestamp: 2024-01-15T00:00:00Z
+tags: [okf, glossary, theater, geography, territory, region]
+timestamp: 2026-07-28T00:00:00Z
 ---
 
 # Theater
 
 ## Business Definition
 
-Intermediate sales territory grouping within a region. This represents a mid-level geographic classification between region and country.
+A Theater is an intermediate sales territory grouping within a geographic region. It represents a mid-level geographic organizational unit that sits between high-level regions and detailed country-level territories, used for sales management and performance reporting.
 
 ---
 
 ## Business Meaning
 
-Theater represents an intermediate level of geographic territory classification that sits between Region and Country in the geographic hierarchy. Theaters group multiple countries within a region for operational management and sales territory organization. Examples might include "North America", "Southern Europe", "Southeast Asia", or "Middle East". This classification enables theater-level performance tracking and territory management.
+Theater provides:
+- Intermediate geographic aggregation level
+- Sales territory management structure
+- Regional sales leadership alignment
+- Performance measurement granularity
+- Quota allocation framework
 
 ---
 
 ## Technical Mapping
 
-**Source Field**: geographies.theater  
-**Data Type**: String/Category  
-**Dimension**: Yes
+**Source Entity**: [Geography](../entities/geography.md)  
+**Source Field**: theater  
+**Data Type**: String
 
 ---
 
 ## Synonyms
 
 - Sub-Region
-- Territory Theater
+- Territory Group
 - Geographic Theater
 - Sales Theater
+- Regional Theater
 
 ---
 
 ## Related Concepts
 
-- [Region](region.md)
-- [Country](country.md)
-- [Geography](../entities/geographies.md)
+- [Geography](../entities/geography.md) - Geography entity containing theater attribute
+- [Geography Management](../domains/geography-management.md) - Domain managing geographic territories
+
+---
+
+## Geographic Hierarchy
+
+```
+Region (High-Level)
+└── Theater (Intermediate)
+    └── Country (Detailed)
+```
+
+**Example**:
+```
+Americas (Region)
+├── North America (Theater)
+│   ├── United States
+│   └── Canada
+└── Latin America (Theater)
+    ├── Brazil
+    └── Mexico
+```
+
+---
+
+## Business Rules
+
+1. Theater is an intermediate grouping within a region
+2. Multiple countries typically belong to a single theater
+3. Theater boundaries are defined by sales organization structure
+4. Theater assignments may change based on organizational needs
+5. Theater is used for sales management and reporting
+
+---
+
+## Common Theater Examples
+
+### Americas Region
+- North America
+- Latin America
+- Caribbean
+
+### EMEA Region
+- Western Europe
+- Eastern Europe
+- Middle East
+- Africa
+
+### APJC Region
+- Japan
+- Greater China
+- Southeast Asia
+- Australia/New Zealand
+- India
 
 ---
 
 ## Usage Context
 
-Theater is used in:
-- Mid-level geographic reporting
-- Territory management
-- Theater-level performance tracking
-- Sales organization structure
-- Regional sub-division analysis
+Theater is used for:
+- Sales territory management
+- Regional sales leadership structure
+- Performance reporting and analysis
+- Quota allocation and planning
+- Sales resource allocation
+- Regional strategy development
+
+---
+
+## Theater vs Region vs Country
+
+- **Region** - Highest level geographic grouping (Americas, EMEA, APJC)
+- **Theater** - Intermediate grouping within region (North America, Western Europe)
+- **Country** - Detailed geographic level (United States, Germany)
+
+---
+
+## Related Domains
+
+- [Geography Management](../domains/geography-management.md) - Geographic territory management
+- [Sales Analytics](../domains/sales-analytics.md) - Performance by theater
+- [Sales Operations](../domains/sales-operations.md) - Theater-based sales organization
 
 ---
 
 ## Navigation
 
-- [Return to Glossary Index](index.md)
-- [View Geography Entity](../entities/geographies.md)
-- [View Geographies Domain](../domains/geographies.md)
+- [← Back to Glossary Index](./index.md)
+- [View Related Entity: Geography →](../entities/geography.md)
+- [View Related Domain: Geography Management →](../domains/geography-management.md)
