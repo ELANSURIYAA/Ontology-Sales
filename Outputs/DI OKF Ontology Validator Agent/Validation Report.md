@@ -2,37 +2,42 @@
 
 | Metric | Score (%) |
 |---------|-----------|
-| Overall Validation Score | 88 |
-| Accuracy Score | 85 |
-| Efficiency Score | 86 |
-| Completeness Score | 93 |
+| Overall Validation Score | 91 |
+| Accuracy Score | 88 |
+| Efficiency Score | 89 |
+| Completeness Score | 96 |
 | Overall Status | PASS WITH WARNINGS |
 
 # Completeness Assessment
 
 | Severity | Area | Issue | Recommendation |
 |----------|------|-------|----------------|
-| Medium | Attribute Coverage | The OKF bundle documents dataset-level attributes for all 8 entities, but it does not preserve source-level field metadata such as `dimension.is_time` flags from the OSI Semantic Model. | Add source-derived field-level metadata where applicable, especially semantic typing such as time indicators, to improve downstream machine validation. |
-| Low | Metadata Coverage | The OKF bundle includes required YAML frontmatter on all reviewed files, but the bundle-level documentation does not explicitly carry forward the source `ai_context.instructions` outside the semantic summary. | Propagate source AI context or usage guidance into the primary bundle index or a dedicated governance note for stronger traceability. |
-| Low | Mapping Coverage | Technical mappings are present for entity and relationship documents, but glossary terms are business-facing only and do not consistently indicate direct source provenance from the OSI model. | Add explicit provenance notes for glossary terms that are derived from source datasets, fields, or metrics. |
+| Low | Input Validation | All required source artifacts were readable and available, including the OSI Semantic Model and the OKF Knowledge Bundle documents reviewed. | No action required. |
+| Low | Object Coverage | All 8 datasets from the OSI Semantic Model are represented as entities in the OKF bundle, and all 7 source relationships are represented. | No action required. |
+| Low | Metadata Coverage | All reviewed OKF documents contain YAML frontmatter with required metadata fields such as title, type, description, resource, tags, and timestamp. | No action required. |
+| Medium | Attribute Coverage | The source OSI Semantic Model defines dataset fields comprehensively, but the bundle does not provide an explicit field-by-field mapping table per dataset to prove one-to-one coverage in a machine-verifiable way. | Add structured field mapping tables in each entity document to explicitly enumerate every source field and its OKF representation. |
+| Medium | Mapping Coverage | The bundle documents source tables, join columns, and measure formulas, but it does not include a consolidated source-to-bundle mapping matrix across datasets, fields, relationships, and metrics. | Add a dedicated mapping matrix document or structured sections in existing documents to make downstream validation and lineage checks deterministic. |
+| Low | Rule Coverage | Business rules are broadly documented for entities and measures, covering core concepts such as keys, renewal logic, and monetary conventions. | No action required. |
 
 # Accuracy Assessment
 
 | Severity | Area | Issue | Recommendation |
 |----------|------|-------|----------------|
-| High | Business Definition Accuracy | Several OKF documents introduce business rules and assertions not stated in the OSI Semantic Model, such as mandatory relationship requirements, immutability of bookings, dimension prepopulation requirements, and formula assertions for ACV/TCV. These go beyond the supplied source. | Restrict business rules and technical assertions to statements directly supported by the OSI Semantic Model, or clearly label them as derived assumptions if allowed by governance. |
-| High | Mapping Accuracy | The bundle states that all booking relationships are mandatory and that each booking references exactly one record in each dimension. The OSI Semantic Model defines join structure but does not state nullability or mandatory referential constraints. | Remove mandatory/nullability claims unless they are explicitly present in source metadata. |
-| Medium | Technical Accuracy | The relationship and entity documents infer star-schema implementation semantics and operational behavior, including referential integrity enforcement and dimension independence, that are not explicitly declared in the source YAML. | Keep structural descriptions aligned to the declared relationships only, without adding undeclared implementation guarantees. |
-| Medium | Business Definition Accuracy | The glossary defines Net New Business as including customer expansion, while the source only identifies non-renewal via `is_renewal = 0` and does not specify expansion semantics. | Narrow the definition to non-renewal transactions unless the source model explicitly defines expansion logic. |
-| Medium | Naming Convention Consistency | The source metric name is `average_discount_pct`, but the OKF file and title use “Average Discount Percentage” with file name `average-discount-pct.md`. This is readable but not a fully lossless preservation of source naming. | Include the exact source metric identifier in each measure document to ensure unambiguous traceability between OSI and OKF artifacts. |
-| Low | Duplicate Detection | No direct duplicate entities, relationships, or measures were found, but several concepts are restated with expanded wording across summary, domain, glossary, and metric documents, increasing risk of future semantic drift. | Establish a canonical source statement per concept and reuse it consistently across derived documents. |
+| Low | Metadata Accuracy | Core bundle metadata aligns well with the source model, including version 0.1, model scope, source schema, and primary grain. | No action required. |
+| High | Technical Accuracy | The Booking Transaction entity states "Booking amount = (quantity × unit_list_price_usd) × (1 - discount_pct)" even though that derivation is not defined in the source OSI Semantic Model. | Remove the derived formula or label it explicitly as an inferred business rule only if such logic exists in the source artifact. |
+| High | Technical Accuracy | The Total TCV USD measure states "TCV = ACV × contract term in years" even though this formula is not explicitly defined in the source OSI Semantic Model. | Replace the formula statement with a source-aligned definition limited to the provided OSI description unless an authoritative source explicitly defines the relationship. |
+| Medium | Business Definition Accuracy | The Revenue Management domain states "Booking amount represents recognized revenue at booking time," but the source model describes booked sales amount and does not explicitly define revenue recognition policy. | Reword the statement to align with the source description of booked sales amount and avoid accounting interpretation not present in the OSI model. |
+| Medium | Business Definition Accuracy | Several documents introduce example classifications and business value sets, such as additional partner types, offer types, account tiers, coverage levels, and sales roles, beyond those explicitly listed in the OSI Semantic Model. | Mark such values as illustrative examples sourced from business conventions, or remove them where strict source fidelity is required. |
+| Medium | Naming Convention Consistency | The bundle uses the label "Average Discount Pct" whereas the source metric name is "average_discount_pct" and the description uses "fractional percentage"; abbreviation is understandable but slightly reduces semantic precision. | Prefer display labels that preserve the source business term more directly, such as "Average Discount Percentage," while retaining the source metric identifier in metadata. |
+| Low | Duplicate Detection | No duplicate entity, relationship, measure, or glossary documents were observed in the reviewed bundle. | No action required. |
 
 # Efficiency Assessment
 
 | Severity | Area | Issue | Recommendation |
 |----------|------|-------|----------------|
-| Medium | Repeated Definitions | The bundle repeats long-form descriptions of the same entities, relationships, and measures across index, summary, domain, entity, relationship, and glossary documents. | Centralize canonical definitions and use shorter references in index-style documents to reduce maintenance overhead. |
-| Medium | Unnecessary Complexity | Many documents contain extensive usage examples, derived metrics, and operational guidance that are not required to represent the source semantic model and may complicate downstream validation. | Limit documents intended for downstream automation to source-grounded semantics and move optional guidance to separate reference material if needed. |
-| Low | Structural Efficiency | The bundle contains 50 OKF files for a source model with 1 domain, 8 datasets, 7 relationships, and 11 metrics. The navigation is complete, but the ratio of documentation volume to source complexity is high. | Consider a more compact OKF profile for smaller semantic models while preserving navigability and required metadata. |
-| Low | Redundant Metadata | YAML frontmatter timestamps and common tags are repeated across nearly every file with limited differentiation value. | Standardize shared metadata centrally where possible and reserve file-level tags for concept-specific retrieval value. |
-
+| Low | Structural Efficiency | The bundle is well organized into domains, entities, relationships, measures, and glossary sections, supporting clear navigation and reuse. | No action required. |
+| Medium | Redundant Documentation | Similar business descriptions, business rules, and analytical use cases are repeated across multiple domain, entity, relationship, and measure documents. | Centralize repeated canonical content in summary or reference sections and keep child documents focused on document-specific details. |
+| Medium | Repeated Definitions | Definitions for concepts such as ACV, TCV, renewal, and route to market appear in both glossary files and related entity/domain/measure documents, increasing maintenance overhead. | Keep the glossary as the canonical definition source and shorten repeated definitions elsewhere to cross-references. |
+| Medium | Unnecessary Complexity | Multiple documents include extensive illustrative hierarchies, enumerations, and narrative sections not required to represent the source semantic model. | Trim non-source explanatory content where downstream agents require compact, source-faithful knowledge artifacts. |
+| Low | Reusability | Cross-linking and modular separation are strong, making the bundle reusable by downstream agents. | No action required. |
+| Medium | Optimization Opportunities | The absence of a machine-readable consolidated mapping view means downstream validators must traverse many files to verify the same source coverage. | Add a compact cross-artifact mapping table to reduce repeated parsing effort and improve automated validation efficiency. |
