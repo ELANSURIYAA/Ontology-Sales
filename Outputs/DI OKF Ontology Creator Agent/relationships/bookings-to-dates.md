@@ -1,161 +1,97 @@
 ---
 title: Bookings to Dates
 type: relationship
-description: Links booking transactions to time periods
+description: Links booking transactions to date dimension for time-based analysis
 resource: relationships
-tags: [bookings, dates, many-to-one, relationship, time]
+tags: [okf, relationship, bookings, date, time]
 timestamp: 2026-07-28T00:00:00Z
 ---
 
 # Bookings to Dates
 
-## Business Definition
+## Relationship Overview
 
-The Bookings to Dates relationship links individual booking transactions to time periods in the date dimension. This relationship enables time-based analysis of booking performance across calendar and fiscal periods, supporting trend analysis, forecasting, and period-based reporting.
-
----
-
-## Relationship Type
-
-**Many-to-one**
-
-Multiple booking transactions can occur on the same date.
+This relationship links booking transactions to the date dimension, enabling time-based analysis of bookings across calendar and fiscal periods, years, quarters, and months.
 
 ---
 
 ## Source Entity
 
-**[Bookings](../entities/bookings.md)**
-
-The fact table containing individual completed sales booking transactions.
+**Entity**: [Booking Transaction](../entities/booking-transaction.md)  
+**Dataset**: bookings  
+**Source Table**: quotetobooking.fact_bookings  
+**Join Column**: date_key
 
 ---
 
 ## Target Entity
 
-**[Dates](../entities/dates.md)**
-
-The time dimension table containing calendar and fiscal time attributes.
-
----
-
-## Cardinality
-
-**Many Bookings : One Date**
-
-- Each booking transaction references exactly one date record
-- Multiple booking transactions can occur on the same date
-- Date records exist independently of bookings (complete date range)
+**Entity**: [Date](../entities/date.md)  
+**Dataset**: dates  
+**Source Table**: quotetobooking.dim_date  
+**Join Column**: date_key
 
 ---
 
-## Join Specification
+## Relationship Type
 
-### Left Join Key
-- **Field**: date_key
-- **Entity**: Bookings
-- **Type**: Foreign Key
+**Cardinality**: Many-to-One  
+**Direction**: Booking Transaction → Date
 
-### Right Join Key
-- **Field**: date_key
-- **Entity**: Dates
-- **Type**: Primary Key
+---
 
-### Join Condition
-```sql
-bookings.date_key = dates.date_key
-```
+## Business Description
+
+Each booking transaction is associated with a specific booking date that represents when the transaction was completed. Multiple booking transactions can occur on the same date. This relationship enables temporal analysis across both calendar and fiscal time hierarchies.
 
 ---
 
 ## Technical Mapping
 
-**Source Table**: quotetobooking.fact_bookings
+**Join Condition**:
+```sql
+bookings.date_key = dates.date_key
+```
 
-**Target Table**: quotetobooking.dim_date
-
-**Join Column**: date_key
+**Referential Integrity**: Enforced - Each booking must reference a valid date record
 
 ---
 
-## Business Purpose
+## Analytical Use Cases
 
-This relationship enables:
-
-- **Trend Analysis**: Track booking trends over time
-- **Fiscal Reporting**: Analyze bookings by fiscal year, quarter, and period
-- **Calendar Reporting**: Analyze bookings by calendar year and month
-- **Seasonality Analysis**: Identify seasonal booking patterns
-- **Period Comparisons**: Compare performance across time periods
-- **Forecasting**: Project future bookings based on historical trends
+1. **Trend Analysis** - Track booking and revenue trends over time
+2. **Fiscal Period Reporting** - Report performance by fiscal year, quarter, and period
+3. **Year-over-Year Analysis** - Compare performance across calendar or fiscal years
+4. **Quarter-over-Quarter Analysis** - Compare quarterly performance trends
+5. **Month-over-Month Analysis** - Track monthly performance patterns
+6. **Seasonality Analysis** - Identify seasonal booking patterns
+7. **Period-to-Date Analysis** - Calculate year-to-date, quarter-to-date metrics
 
 ---
 
 ## Related Measures
 
-All booking measures can be analyzed by time attributes:
-- [Booking Count](../measures/booking-count.md)
-- [Total Booking Amount USD](../measures/total-booking-amount-usd.md)
-- [Total ACV USD](../measures/total-acv-usd.md)
-- [Total TCV USD](../measures/total-tcv-usd.md)
-- [Renewal Booking Amount USD](../measures/renewal-booking-amount-usd.md)
-- [Net New Booking Amount USD](../measures/net-new-booking-amount-usd.md)
+All measures can be analyzed over time:
+
+- [Total Booking Amount USD](../measures/total-booking-amount-usd.md) - Revenue trends over time
+- [Total ACV USD](../measures/total-acv-usd.md) - ACV trends over time
+- [Total TCV USD](../measures/total-tcv-usd.md) - TCV trends over time
+- [Booking Count](../measures/booking-count.md) - Transaction volume trends
+- [Renewal Booking Amount USD](../measures/renewal-booking-amount-usd.md) - Renewal trends
+- [Net New Booking Amount USD](../measures/net-new-booking-amount-usd.md) - New business trends
 
 ---
 
-## Related Concepts
+## Related Domains
 
-- [Fiscal Period](../glossary/fiscal-period.md)
-- [Booking Transaction](../glossary/booking-transaction.md)
-
----
-
-## Business Rules
-
-1. **Mandatory Relationship**: Every booking must reference a valid date
-2. **Referential Integrity**: date_key in bookings must exist in dates dimension
-3. **One Date per Booking**: Each booking references exactly one date record
-4. **Date Independence**: Date dimension contains complete date range regardless of bookings
+- [Time Intelligence](../domains/time-intelligence.md) - Primary domain for time-based analytics
+- [Sales Analytics](../domains/sales-analytics.md) - Booking transaction analysis
+- [Revenue Management](../domains/revenue-management.md) - Time-based revenue analysis
 
 ---
 
-## Usage Examples
+## Navigation
 
-### Fiscal Year Analysis
-```sql
-SELECT 
-    dates.fiscal_year,
-    COUNT(bookings.booking_id) as booking_count,
-    SUM(bookings.booking_amount_usd) as total_booking_amount
-FROM bookings
-JOIN dates ON bookings.date_key = dates.date_key
-GROUP BY dates.fiscal_year
-```
-
-### Monthly Trend Analysis
-```sql
-SELECT 
-    dates.calendar_year,
-    dates.month_name,
-    SUM(bookings.booking_amount_usd) as total_booking_amount
-FROM bookings
-JOIN dates ON bookings.date_key = dates.date_key
-GROUP BY dates.calendar_year, dates.month_name
-ORDER BY dates.calendar_year, dates.fiscal_period_seq
-```
-
----
-
-## Data Quality Rules
-
-- date_key in bookings must not be null
-- date_key in bookings must reference valid date_key in dates
-- date_key must follow YYYYMMDD format
-- No orphaned bookings without date references
-- Date dimension must contain all dates in the booking date range
-
----
-
-## Related Domain
-
-[Sales Bookings and Revenue Analytics](../domains/sales-bookings-and-revenue-analytics.md)
+- [← Back to Relationships Index](./index.md)
+- [View Source Entity: Booking Transaction →](../entities/booking-transaction.md)
+- [View Target Entity: Date →](../entities/date.md)
