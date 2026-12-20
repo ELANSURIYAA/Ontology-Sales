@@ -1,9 +1,9 @@
 ---
 title: Renewal
 type: glossary
-description: A booking transaction representing the continuation of an existing customer contract
+description: Contract renewal transaction representing the extension of an existing customer contract
 resource: glossary
-tags: [renewal, retention, recurring-revenue]
+tags: [okf, glossary, renewal, contract, transaction, retention]
 timestamp: 2026-07-28T00:00:00Z
 ---
 
@@ -11,119 +11,111 @@ timestamp: 2026-07-28T00:00:00Z
 
 ## Business Definition
 
-A Renewal is a booking transaction that represents the continuation of an existing customer contract or subscription. Renewals indicate that a customer has chosen to extend their relationship and continue using products or services beyond the initial contract term.
+A Renewal is a contract renewal transaction that represents the extension or continuation of an existing customer contract. It signifies that an existing customer has chosen to continue their relationship and renew their contract for an additional term.
 
 ---
 
 ## Business Meaning
 
-Renewals are critical indicators of:
-- Customer satisfaction and retention
-- Recurring revenue stability
-- Customer lifetime value
-- Product-market fit
-- Customer success effectiveness
-
-Renewal transactions differ from net new business in that they represent revenue from existing customers who are continuing their relationship, rather than new customer acquisition or expansion into new products.
-
-Renewals are essential for:
-- Tracking customer retention rates
-- Forecasting recurring revenue
-- Measuring customer success
-- Calculating churn rates
-- Evaluating product stickiness
-- Supporting subscription business models
+A Renewal transaction indicates:
+- Customer retention and satisfaction
+- Continuation of existing customer relationship
+- Recurring revenue stream
+- Successful customer success and account management
+- Predictable revenue base
 
 ---
 
 ## Technical Mapping
 
-**Source Entity**: [Bookings](../entities/bookings.md)
-
-**Source Field**: is_renewal (flag = 1)
-
-**Identification**: Booking transactions where is_renewal = 1
+**Source Entity**: [Booking Transaction](../entities/booking-transaction.md)  
+**Source Field**: is_renewal  
+**Indicator Value**: is_renewal = 1
 
 ---
 
 ## Synonyms
 
 - Contract Renewal
-- Subscription Renewal
 - Renewal Transaction
 - Renewal Booking
-- Repeat Business
+- Contract Extension
+- Subscription Renewal
 
 ---
 
 ## Related Concepts
 
-- [Net New Business](./net-new-business.md) - Complementary concept for new customer revenue
+- [Net New Business](./net-new-business.md) - Opposite of renewal (new business)
 - [Booking Transaction](./booking-transaction.md) - Parent concept
-- [Annual Contract Value](./annual-contract-value.md) - Renewal ACV tracking
-- [Booking Amount](./booking-amount.md) - Renewal revenue value
+- [Renewal Booking Amount USD](../measures/renewal-booking-amount-usd.md) - Measure of renewal revenue
 
 ---
 
-## Related Entities
+## Characteristics
 
-- [Bookings](../entities/bookings.md) - Contains renewal flag
-- [Contracts](../entities/contracts.md) - Contract terms including auto-renewal settings
-- [Customers](../entities/customers.md) - Customers with renewal transactions
-
----
-
-## Related Measures
-
-- [Renewal Booking Amount USD](../measures/renewal-booking-amount-usd.md) - Total renewal revenue
-- [Net New Booking Amount USD](../measures/net-new-booking-amount-usd.md) - Complementary net new revenue
-- [Total Booking Amount USD](../measures/total-booking-amount-usd.md) - Total revenue (renewal + net new)
-
----
-
-## Usage Context
-
-Renewals are used for:
-- Customer retention analysis
-- Churn rate calculation
-- Recurring revenue forecasting
-- Customer success metrics
-- Renewal rate tracking
-- Customer lifetime value calculation
-- Subscription business health assessment
-- Revenue mix analysis (renewal vs. net new)
+Renewal transactions typically include:
+- Existing customer relationship
+- Continuation of previous contract
+- May include price adjustments
+- May include quantity changes
+- May include service level changes
+- Represents customer retention
 
 ---
 
 ## Business Rules
 
-1. A booking is classified as a renewal when is_renewal = 1
-2. Renewals represent continuation of existing customer relationships
-3. Each booking is either a renewal or net new, not both
-4. Renewal classification is mutually exclusive with net new classification
-5. Renewals contribute to recurring revenue metrics
+1. Renewal transactions are identified by is_renewal = 1
+2. Renewals represent existing customer relationships
+3. Renewals contribute to recurring revenue
+4. Renewal rate is a key customer success metric
+5. Renewals may occur at different pricing than original contract
 
 ---
 
-## Key Metrics
+## Types of Renewals
 
-### Renewal Rate (by Revenue)
-```
-Renewal Booking Amount / (Renewal Booking Amount + Churned Revenue)
-```
-
-### Renewal Revenue Mix
-```
-Renewal Booking Amount / Total Booking Amount
-```
-
-### Renewal Growth
-```
-(Current Period Renewal Amount - Prior Period Renewal Amount) / Prior Period Renewal Amount
-```
+- **Automatic Renewal** - Contract renews automatically per terms
+- **Manual Renewal** - Requires explicit customer action
+- **Early Renewal** - Renewal before contract expiration
+- **On-time Renewal** - Renewal at contract expiration
+- **Late Renewal** - Renewal after contract expiration
 
 ---
 
-## Related Domain
+## Usage Context
 
-[Sales Bookings and Revenue Analytics](../domains/sales-bookings-and-revenue-analytics.md)
+Renewals are critical for:
+- Customer retention measurement
+- Recurring revenue tracking
+- Customer lifetime value calculation
+- Customer success evaluation
+- Revenue predictability
+- Churn analysis
+
+---
+
+## Related Metrics
+
+- Renewal Rate
+- Renewal Revenue
+- Customer Retention Rate
+- Net Revenue Retention
+- Gross Revenue Retention
+
+---
+
+## Related Domains
+
+- [Revenue Management](../domains/revenue-management.md) - Renewal revenue tracking
+- [Sales Analytics](../domains/sales-analytics.md) - Renewal transaction analysis
+- [Customer Management](../domains/customer-management.md) - Customer retention
+
+---
+
+## Navigation
+
+- [← Back to Glossary Index](./index.md)
+- [View Related Measure: Renewal Booking Amount USD →](../measures/renewal-booking-amount-usd.md)
+- [View Related Concept: Net New Business →](./net-new-business.md)
