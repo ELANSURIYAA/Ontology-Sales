@@ -3,7 +3,7 @@ title: Total Booking Amount USD
 type: measure
 description: Total booked sales amount in US dollars after pricing and discount adjustments
 resource: measures
-tags: [booking-amount, revenue, metric, usd]
+tags: [okf, measure, revenue, booking, usd]
 timestamp: 2026-07-28T00:00:00Z
 ---
 
@@ -11,140 +11,72 @@ timestamp: 2026-07-28T00:00:00Z
 
 ## Business Definition
 
-Total Booking Amount USD represents the total booked sales amount in US dollars after pricing and discount adjustments. This is the primary revenue metric for the sales bookings and revenue analytics model, representing the total value of all completed booking transactions.
+Total Booking Amount USD measures the total booked sales amount in US dollars after pricing and discount adjustments. It represents the primary revenue metric for completed booking transactions.
 
 ---
 
 ## Formula
 
-**Expression**: SUM(bookings.booking_amount_usd)
-
-**Dialect**: ANSI_SQL
-
-**Aggregation Type**: SUM
+```sql
+SUM(bookings.booking_amount_usd)
+```
 
 ---
 
-## Business Purpose
+## Aggregation
 
-This measure enables:
-
-- **Revenue Tracking**: Monitor total booked revenue across all dimensions
-- **Performance Analysis**: Evaluate sales performance against targets and quotas
-- **Trend Analysis**: Track revenue trends over time
-- **Segment Analysis**: Compare revenue across customer segments, products, and geographies
-- **Financial Reporting**: Support financial reporting and forecasting
-- **Commission Calculation**: Provide basis for sales commission calculations
+**Type**: Sum  
+**Aggregation Method**: Sum of booking amounts  
+**Currency**: USD  
+**Additive**: Yes - Can be summed across all dimensions
 
 ---
 
 ## Related Entities
 
-**Primary Entity**: [Bookings](../entities/bookings.md)
-
-**Dimensional Analysis**: This measure can be analyzed across all dimension entities:
-- [Customers](../entities/customers.md) - Revenue by customer segment, industry, account tier
-- [Products](../entities/products.md) - Revenue by product family, technology domain, offer type
-- [Partners](../entities/partners.md) - Revenue by partner type, tier, route to market
-- [Geographies](../entities/geographies.md) - Revenue by region, theater, country
-- [Sales Representatives](../entities/sales-representatives.md) - Revenue by sales role, team, segment
-- [Contracts](../entities/contracts.md) - Revenue by contract type, term, coverage level
-- [Dates](../entities/dates.md) - Revenue by fiscal year, quarter, month
+**Primary Entity**: [Booking Transaction](../entities/booking-transaction.md)  
+**Source Field**: booking_amount_usd
 
 ---
 
-## Related Concepts
+## Related Domains
 
-- [Booking Amount](../glossary/booking-amount.md)
-- [Booking Transaction](../glossary/booking-transaction.md)
-
----
-
-## Calculation Logic
-
-The measure sums the booking_amount_usd field from all booking records. The booking amount represents the net revenue after applying discounts to the list price multiplied by quantity:
-
-```
-booking_amount_usd = quantity × unit_list_price_usd × (1 - discount_pct)
-```
-
----
-
-## Usage Examples
-
-### Fiscal Year Revenue
-```sql
-SELECT 
-    dates.fiscal_year,
-    SUM(bookings.booking_amount_usd) as total_booking_amount
-FROM bookings
-JOIN dates ON bookings.date_key = dates.date_key
-GROUP BY dates.fiscal_year
-```
-
-### Revenue by Customer Segment
-```sql
-SELECT 
-    customers.segment,
-    SUM(bookings.booking_amount_usd) as total_booking_amount
-FROM bookings
-JOIN customers ON bookings.customer_key = customers.customer_key
-GROUP BY customers.segment
-ORDER BY total_booking_amount DESC
-```
+- [Sales Analytics](../domains/sales-analytics.md) - Core sales revenue measurement
+- [Revenue Management](../domains/revenue-management.md) - Primary revenue metric
 
 ---
 
 ## Business Rules
 
-1. **Non-Negative Values**: Booking amount must be non-negative
-2. **Currency**: All amounts are in US dollars
-3. **Net Amount**: Amount reflects net revenue after discounts
-4. **Additive Measure**: Amounts can be summed across all dimensions
+1. Sums the booking_amount_usd field from all booking transactions
+2. Represents revenue after discounts have been applied
+3. All amounts are in US dollars
+4. Can be aggregated across all dimensions
+5. Includes both renewal and net new business
+
+---
+
+## Analytical Use Cases
+
+1. **Revenue Analysis** - Track total revenue over time
+2. **Performance Measurement** - Measure revenue by any dimension
+3. **Trend Analysis** - Identify revenue trends and patterns
+4. **Target Tracking** - Compare actual revenue to targets
 
 ---
 
 ## Related Measures
 
-- [Booking Count](./booking-count.md) - Count of booking transactions
-- [Total Quantity](./total-quantity.md) - Total units booked
-- [Total ACV USD](./total-acv-usd.md) - Total annual contract value
+- [Renewal Booking Amount USD](./renewal-booking-amount-usd.md) - Renewal portion of booking amount
+- [Net New Booking Amount USD](./net-new-booking-amount-usd.md) - New business portion of booking amount
+- [Total ACV USD](./total-acv-usd.md) - Annualized contract value
 - [Total TCV USD](./total-tcv-usd.md) - Total contract value
-- [Renewal Booking Amount USD](./renewal-booking-amount-usd.md) - Renewal revenue component
-- [Net New Booking Amount USD](./net-new-booking-amount-usd.md) - Net new revenue component
-- [Average Booking Value USD](./average-booking-value-usd.md) - Average value per booking
-- [Average Selling Price USD](./average-selling-price-usd.md) - Average price per unit
+- [Average Booking Value USD](./average-booking-value-usd.md) - Uses booking amount in calculation
 
 ---
 
-## Derived Metrics
+## Navigation
 
-### Revenue Decomposition
-```
-Total Booking Amount USD = Renewal Booking Amount USD + Net New Booking Amount USD
-```
-
-### Average Booking Value
-```
-Total Booking Amount USD / Booking Count
-```
-
-### Average Selling Price
-```
-Total Booking Amount USD / Total Quantity
-```
-
----
-
-## Data Quality Considerations
-
-- Ensure booking_amount_usd is non-negative and not null
-- Verify booking amount calculation matches quantity × unit price × (1 - discount)
-- Confirm currency conversion is applied consistently
-- Validate booking amounts are within reasonable ranges
-
----
-
-## Related Domain
-
-[Sales Bookings and Revenue Analytics](../domains/sales-bookings-and-revenue-analytics.md)
+- [← Back to Measures Index](./index.md)
+- [← Back to Metrics Catalog](../metrics.md)
+- [View Related Entity →](../entities/booking-transaction.md)
