@@ -1,9 +1,9 @@
 ---
 title: Total TCV USD
 type: measure
-description: Total contract value in US dollars
+description: Total contract value in US dollars over the full contract term
 resource: measures
-tags: [tcv, revenue, metric, total-contract-value, usd]
+tags: [okf, measure, revenue, tcv, contract, usd]
 timestamp: 2026-07-28T00:00:00Z
 ---
 
@@ -11,140 +11,79 @@ timestamp: 2026-07-28T00:00:00Z
 
 ## Business Definition
 
-Total TCV USD represents the total contract value in US dollars over the full contract term. TCV captures the complete revenue value expected from a contract over its entire duration, providing a comprehensive view of long-term revenue commitments.
+Total TCV USD measures the total contract value in US dollars over the full contract term. It represents the complete revenue value of contracts regardless of their duration, providing a view of total contract commitment.
 
 ---
 
 ## Formula
 
-**Expression**: SUM(bookings.tcv_usd)
-
-**Dialect**: ANSI_SQL
-
-**Aggregation Type**: SUM
+```sql
+SUM(bookings.tcv_usd)
+```
 
 ---
 
-## Business Purpose
+## Aggregation
 
-This measure enables:
-
-- **Long-Term Revenue Planning**: Track total committed revenue over contract lifetimes
-- **Contract Value Analysis**: Evaluate total contract values across dimensions
-- **Revenue Forecasting**: Project long-term revenue based on contract commitments
-- **Deal Size Analysis**: Analyze average deal sizes and contract values
-- **Multi-Year Tracking**: Monitor multi-year contract performance
-- **Pipeline Valuation**: Support pipeline and opportunity valuation
+**Type**: Sum  
+**Aggregation Method**: Sum of TCV values  
+**Currency**: USD  
+**Additive**: Yes - Can be summed across most dimensions (semi-additive across time)
 
 ---
 
 ## Related Entities
 
-**Primary Entity**: [Bookings](../entities/bookings.md)
+**Primary Entity**: [Booking Transaction](../entities/booking-transaction.md)  
+**Source Field**: tcv_usd
 
-**Dimensional Analysis**: This measure can be analyzed across all dimension entities:
-- [Customers](../entities/customers.md) - TCV by customer segment, industry, account tier
-- [Products](../entities/products.md) - TCV by product family, technology domain, offer type
-- [Partners](../entities/partners.md) - TCV by partner type, tier, route to market
-- [Geographies](../entities/geographies.md) - TCV by region, theater, country
-- [Sales Representatives](../entities/sales-representatives.md) - TCV by sales role, team, segment
-- [Contracts](../entities/contracts.md) - TCV by contract type, term, coverage level
-- [Dates](../entities/dates.md) - TCV by fiscal year, quarter, month
+---
+
+## Related Domains
+
+- [Revenue Management](../domains/revenue-management.md) - Contract value management
+- [Sales Analytics](../domains/sales-analytics.md) - Total contract value measurement
 
 ---
 
 ## Related Concepts
 
-- [Total Contract Value](../glossary/total-contract-value.md)
-- [Annual Contract Value](../glossary/annual-contract-value.md)
-- [Booking Transaction](../glossary/booking-transaction.md)
-
----
-
-## Calculation Logic
-
-The measure sums the tcv_usd field from all booking records. TCV represents the total revenue value over the full contract term:
-
-```
-tcv_usd = acv_usd × (term_months / 12)
-```
-
-For annual contracts, TCV equals the booking amount. For multi-year contracts, TCV represents the total value across all years.
-
----
-
-## Usage Examples
-
-### Fiscal Year TCV
-```sql
-SELECT 
-    dates.fiscal_year,
-    SUM(bookings.tcv_usd) as total_tcv
-FROM bookings
-JOIN dates ON bookings.date_key = dates.date_key
-GROUP BY dates.fiscal_year
-```
-
-### TCV by Contract Type
-```sql
-SELECT 
-    contracts.contract_type,
-    SUM(bookings.tcv_usd) as total_tcv
-FROM bookings
-JOIN contracts ON bookings.contract_key = contracts.contract_key
-GROUP BY contracts.contract_type
-ORDER BY total_tcv DESC
-```
+- [TCV](../glossary/tcv.md) - Total Contract Value definition
 
 ---
 
 ## Business Rules
 
-1. **Non-Negative Values**: TCV must be non-negative
-2. **Currency**: All amounts are in US dollars
-3. **Full Term Value**: TCV represents total value over complete contract term
-4. **Additive Measure**: TCV can be summed across all dimensions
-5. **Multi-Year Contracts**: TCV is particularly relevant for multi-year agreements
+1. Sums the tcv_usd field from all booking transactions
+2. Represents total contract value over the full contract term
+3. All amounts are in US dollars
+4. Semi-additive across time (should not be summed across multiple time periods for the same contract)
+5. Can be aggregated across non-time dimensions
+6. TCV = ACV × contract term in years
+
+---
+
+## Analytical Use Cases
+
+1. **Contract Value Analysis** - Track total contract value commitments
+2. **Long-term Revenue Analysis** - Measure total contract commitments
+3. **Contract Performance** - Evaluate total contract value by dimension
+4. **Pipeline Value** - Assess total value of contract commitments
 
 ---
 
 ## Related Measures
 
-- [Total Booking Amount USD](./total-booking-amount-usd.md) - Total booking revenue
-- [Total ACV USD](./total-acv-usd.md) - Annual contract value
+- [Total ACV USD](./total-acv-usd.md) - Annualized contract value
+- [Total Booking Amount USD](./total-booking-amount-usd.md) - Booking amount at transaction time
 - [Renewal Booking Amount USD](./renewal-booking-amount-usd.md) - Renewal revenue
-- [Net New Booking Amount USD](./net-new-booking-amount-usd.md) - Net new revenue
+- [Net New Booking Amount USD](./net-new-booking-amount-usd.md) - New business revenue
 
 ---
 
-## Derived Metrics
+## Navigation
 
-### Average Contract Term (in years)
-```
-Total TCV USD / Total ACV USD
-```
-
-### Average TCV per Booking
-```
-Total TCV USD / Booking Count
-```
-
-### TCV to Booking Amount Ratio
-```
-Total TCV USD / Total Booking Amount USD
-```
-
----
-
-## Data Quality Considerations
-
-- Ensure tcv_usd is non-negative and not null
-- Verify TCV calculation is consistent with ACV and contract term
-- Confirm TCV properly reflects multi-year contract values
-- Validate TCV values are within reasonable ranges
-
----
-
-## Related Domain
-
-[Sales Bookings and Revenue Analytics](../domains/sales-bookings-and-revenue-analytics.md)
+- [← Back to Measures Index](./index.md)
+- [← Back to Metrics Catalog](../metrics.md)
+- [View Related Entity →](../entities/booking-transaction.md)
+- [View Related Concept →](../glossary/tcv.md)
