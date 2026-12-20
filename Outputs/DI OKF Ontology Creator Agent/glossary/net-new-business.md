@@ -1,9 +1,9 @@
 ---
 title: Net New Business
 type: glossary
-description: A booking transaction representing new customer acquisition or expansion
+description: Non-renewal sales transactions representing new customer acquisition or expansion
 resource: glossary
-tags: [net-new, growth, acquisition]
+tags: [okf, glossary, net-new, new-business, growth, acquisition]
 timestamp: 2026-07-28T00:00:00Z
 ---
 
@@ -11,123 +11,112 @@ timestamp: 2026-07-28T00:00:00Z
 
 ## Business Definition
 
-Net New Business refers to booking transactions that represent new customer acquisition or expansion into new products and services with existing customers. Net new bookings indicate business growth through new customer relationships or increased spending from current customers.
+Net New Business represents non-renewal sales transactions, including new customer acquisitions and expansion business from existing customers. It signifies growth through new customer relationships or increased business from existing customers beyond renewals.
 
 ---
 
 ## Business Meaning
 
-Net New Business is a critical indicator of:
+Net New Business indicates:
+- New customer acquisition
 - Business growth and expansion
-- Sales effectiveness in acquiring new customers
-- Market penetration and share growth
-- Product adoption and expansion
-- Sales team performance on new business
-
-Net new transactions differ from renewals in that they represent incremental revenue from:
-- Brand new customers (new logos)
-- Existing customers purchasing additional products
-- Existing customers expanding usage or licenses
-- Cross-sell and upsell opportunities
-
-Net new business is essential for:
-- Tracking customer acquisition
-- Measuring market expansion
-- Evaluating new product adoption
-- Assessing sales pipeline effectiveness
-- Supporting growth strategies
-- Balancing revenue mix with renewals
+- Market penetration
+- New revenue streams
+- Sales team effectiveness in winning new business
+- Company growth trajectory
 
 ---
 
 ## Technical Mapping
 
-**Source Entity**: [Bookings](../entities/bookings.md)
-
-**Source Field**: is_renewal (flag = 0)
-
-**Identification**: Booking transactions where is_renewal = 0
+**Source Entity**: [Booking Transaction](../entities/booking-transaction.md)  
+**Source Field**: is_renewal  
+**Indicator Value**: is_renewal = 0
 
 ---
 
 ## Synonyms
 
 - New Business
-- New Customer Revenue
-- Net New Revenue
-- New Logo Revenue
-- Expansion Revenue
+- Net New
+- New Customer Business
+- Non-Renewal Business
+- New Logo (when referring to new customers)
+- Expansion Business (when referring to existing customer expansion)
 
 ---
 
 ## Related Concepts
 
-- [Renewal](./renewal.md) - Complementary concept for existing customer retention
+- [Renewal](./renewal.md) - Opposite of net new business (renewal transactions)
 - [Booking Transaction](./booking-transaction.md) - Parent concept
-- [Annual Contract Value](./annual-contract-value.md) - Net new ACV tracking
-- [Booking Amount](./booking-amount.md) - Net new revenue value
+- [Net New Booking Amount USD](../measures/net-new-booking-amount-usd.md) - Measure of net new revenue
 
 ---
 
-## Related Entities
+## Characteristics
 
-- [Bookings](../entities/bookings.md) - Contains renewal flag (0 for net new)
-- [Customers](../entities/customers.md) - New and existing customers
-- [Products](../entities/products.md) - Products sold as net new business
-
----
-
-## Related Measures
-
-- [Net New Booking Amount USD](../measures/net-new-booking-amount-usd.md) - Total net new revenue
-- [Renewal Booking Amount USD](../measures/renewal-booking-amount-usd.md) - Complementary renewal revenue
-- [Total Booking Amount USD](../measures/total-booking-amount-usd.md) - Total revenue (renewal + net new)
-
----
-
-## Usage Context
-
-Net New Business is used for:
-- Growth analysis and tracking
-- Customer acquisition metrics
-- Sales pipeline conversion analysis
-- Market expansion assessment
-- Product adoption tracking
-- Revenue mix analysis (net new vs. renewal)
-- Sales compensation and incentives
-- Strategic planning and forecasting
+Net New Business transactions typically include:
+- New customer relationships (new logos)
+- Additional products to existing customers (upsell)
+- Expansion into new use cases (cross-sell)
+- New business units within existing customers
+- Represents business growth
 
 ---
 
 ## Business Rules
 
-1. A booking is classified as net new when is_renewal = 0
-2. Net new represents new customer acquisition or expansion
-3. Each booking is either net new or renewal, not both
-4. Net new classification is mutually exclusive with renewal classification
-5. Net new contributes to growth metrics
+1. Net new business transactions are identified by is_renewal = 0
+2. Includes both new customers and expansion business
+3. Represents growth beyond existing contract base
+4. Key indicator of sales effectiveness
+5. May have different pricing dynamics than renewals
 
 ---
 
-## Key Metrics
+## Types of Net New Business
 
-### Net New Rate (by Revenue)
-```
-Net New Booking Amount / Total Booking Amount
-```
-
-### Net New Growth
-```
-(Current Period Net New Amount - Prior Period Net New Amount) / Prior Period Net New Amount
-```
-
-### Revenue Mix
-```
-Total Booking Amount = Renewal Booking Amount + Net New Booking Amount
-```
+- **New Customer** - First purchase by a new customer organization
+- **Upsell** - Additional quantity or higher tier from existing customer
+- **Cross-sell** - Different product or service to existing customer
+- **Expansion** - New business unit or use case within existing customer
+- **Win-back** - Re-acquisition of previously churned customer
 
 ---
 
-## Related Domain
+## Usage Context
 
-[Sales Bookings and Revenue Analytics](../domains/sales-bookings-and-revenue-analytics.md)
+Net New Business is critical for:
+- Growth measurement
+- Sales performance evaluation
+- Market expansion tracking
+- Customer acquisition cost analysis
+- Revenue growth analysis
+- Sales capacity planning
+
+---
+
+## Related Metrics
+
+- New Customer Acquisition Rate
+- Net New Revenue
+- Customer Acquisition Cost (CAC)
+- New Logo Count
+- Expansion Rate
+
+---
+
+## Related Domains
+
+- [Revenue Management](../domains/revenue-management.md) - New business revenue tracking
+- [Sales Analytics](../domains/sales-analytics.md) - New business transaction analysis
+- [Customer Management](../domains/customer-management.md) - New customer acquisition
+
+---
+
+## Navigation
+
+- [← Back to Glossary Index](./index.md)
+- [View Related Measure: Net New Booking Amount USD →](../measures/net-new-booking-amount-usd.md)
+- [View Related Concept: Renewal →](./renewal.md)
