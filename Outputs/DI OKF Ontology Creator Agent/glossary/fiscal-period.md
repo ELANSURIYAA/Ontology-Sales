@@ -1,9 +1,9 @@
 ---
 title: Fiscal Period
 type: glossary
-description: Fiscal reporting period used for financial and sales analysis
+description: Financial reporting period used for performance measurement and reporting
 resource: glossary
-tags: [fiscal-period, time, reporting]
+tags: [okf, glossary, fiscal, period, time, reporting]
 timestamp: 2026-07-28T00:00:00Z
 ---
 
@@ -11,33 +11,26 @@ timestamp: 2026-07-28T00:00:00Z
 
 ## Business Definition
 
-Fiscal Period is a fiscal reporting period used for financial and sales analysis. Fiscal periods align with the organization's fiscal calendar and are used for period-based reporting, planning, and performance measurement.
+A Fiscal Period is a financial reporting period used for performance measurement and reporting. It represents a standardized time interval aligned with the organization's fiscal calendar, used for financial planning, reporting, and performance evaluation.
 
 ---
 
 ## Business Meaning
 
-Fiscal Period is used to:
-- Align reporting with the organization's fiscal calendar
-- Support period-based performance measurement
-- Enable fiscal year and quarter reporting
-- Support budgeting and forecasting cycles
-- Track performance against fiscal targets
-- Enable period-over-period comparisons
-
-Fiscal periods typically include:
-- **Fiscal Year**: 12-month fiscal reporting year
-- **Fiscal Quarter**: 3-month fiscal reporting quarter (Q1, Q2, Q3, Q4)
-- **Fiscal Month**: Monthly fiscal reporting period
-- **Fiscal Period Sequence**: Sequential numbering for trend analysis
+Fiscal Period provides:
+- Standardized time intervals for reporting
+- Alignment with financial planning cycles
+- Consistent performance measurement periods
+- Framework for quota and target setting
+- Basis for period-over-period comparisons
 
 ---
 
 ## Technical Mapping
 
-**Source Entity**: [Dates](../entities/dates.md)
-
-**Source Fields**: fiscal_year, fiscal_quarter, fiscal_period_seq
+**Source Entity**: [Date](../entities/date.md)  
+**Source Fields**: fiscal_year, fiscal_quarter, fiscal_period_seq  
+**Data Type**: Various (year, quarter, sequence number)
 
 ---
 
@@ -46,65 +39,95 @@ Fiscal periods typically include:
 - Reporting Period
 - Financial Period
 - Fiscal Reporting Period
-- Accounting Period
-- FY Period
+- Performance Period
 
 ---
 
 ## Related Concepts
 
-- [Booking Transaction](./booking-transaction.md) - Transactions analyzed by fiscal period
+- [Date](../entities/date.md) - Date entity containing fiscal period attributes
+- [Time Intelligence](../domains/time-intelligence.md) - Domain managing fiscal periods
 
 ---
 
-## Related Entities
+## Fiscal Period Hierarchy
 
-- [Dates](../entities/dates.md) - Contains fiscal period attributes
-
----
-
-## Related Measures
-
-All booking measures can be analyzed by fiscal period:
-- [Total Booking Amount USD](../measures/total-booking-amount-usd.md)
-- [Booking Count](../measures/booking-count.md)
-- [Total ACV USD](../measures/total-acv-usd.md)
+```
+Fiscal Year
+└── Fiscal Quarter (Q1, Q2, Q3, Q4)
+    └── Fiscal Month/Period
+        └── Fiscal Week (optional)
+            └── Date
+```
 
 ---
 
-## Usage Context
+## Fiscal vs Calendar
 
-Fiscal Period is used for:
-- Financial reporting and compliance
-- Quota and target setting
-- Performance measurement
-- Budget planning and tracking
-- Forecasting and projections
-- Period-over-period analysis
-- Year-end and quarter-end reporting
+**Calendar Period**:
+- Follows standard calendar (January 1 - December 31)
+- Universal and consistent across organizations
+- Used for general business operations
+
+**Fiscal Period**:
+- Follows organization-specific fiscal year
+- May start in any month (e.g., April 1, July 1, October 1)
+- Aligned with financial reporting and planning
+- Used for financial statements and performance measurement
 
 ---
 
 ## Business Rules
 
-1. Fiscal periods align with the organization's fiscal calendar
+1. Fiscal periods are defined by the organization's fiscal calendar
 2. Fiscal year may differ from calendar year
-3. Fiscal quarters are typically 3 months each
-4. Fiscal period sequence enables chronological ordering
-5. All transactions are attributed to fiscal periods for reporting
+3. Fiscal quarters typically contain 3 months each
+4. Fiscal period sequence provides chronological ordering
+5. All financial reporting uses fiscal periods
 
 ---
 
-## Fiscal Calendar Example
+## Common Fiscal Year Patterns
 
-**Fiscal Year 2024:**
-- Q1: February - April
-- Q2: May - July
-- Q3: August - October
-- Q4: November - January
+- **Calendar Year**: January 1 - December 31
+- **US Federal Government**: October 1 - September 30
+- **UK Government**: April 1 - March 31
+- **Retail 4-5-4**: 52-53 week fiscal year with specific week patterns
 
 ---
 
-## Related Domain
+## Usage Context
 
-[Sales Bookings and Revenue Analytics](../domains/sales-bookings-and-revenue-analytics.md)
+Fiscal Periods are used for:
+- Financial statement reporting
+- Quota and target setting
+- Performance measurement
+- Budget planning and tracking
+- Year-over-year comparisons
+- Quarterly business reviews
+
+---
+
+## Fiscal Period Attributes
+
+- **Fiscal Year** - Annual fiscal reporting period
+- **Fiscal Quarter** - Quarterly fiscal reporting period (Q1, Q2, Q3, Q4)
+- **Fiscal Period Seq** - Sequential number for ordering periods
+- **Period Start Date** - First day of fiscal period
+- **Period End Date** - Last day of fiscal period
+
+---
+
+## Related Domains
+
+- [Time Intelligence](../domains/time-intelligence.md) - Calendar and fiscal period management
+- [Sales Analytics](../domains/sales-analytics.md) - Performance measurement by fiscal period
+- [Revenue Management](../domains/revenue-management.md) - Revenue reporting by fiscal period
+
+---
+
+## Navigation
+
+- [← Back to Glossary Index](./index.md)
+- [View Related Entity: Date →](../entities/date.md)
+- [View Related Domain: Time Intelligence →](../domains/time-intelligence.md)
