@@ -1,0 +1,1092 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rdf:RDF
+    xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+    xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+    xmlns:owl="http://www.w3.org/2002/07/owl#"
+    xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+    xmlns:skos="http://www.w3.org/2004/02/skos/core#"
+    xmlns:dc="http://purl.org/dc/elements/1.1/"
+    xmlns:dcterms="http://purl.org/dc/terms/"
+    xmlns:eo="http://example.org/ontology-sales#"
+    xml:base="http://example.org/ontology-sales">
+
+  <owl:Ontology rdf:about="http://example.org/ontology-sales">
+    <rdfs:label>Enterprise Sales Ontology</rdfs:label>
+    <rdfs:comment>OWL 2 ontology generated from the DI Glossary Creator Agent glossary for the quote-to-booking sales domain. The Business Process, Metrics &amp; Relationships document was not retrievable from the repository path provided at generation time; therefore ontology relationships and constraints are limited to those logically derivable from glossary source mappings and foreign key semantics. This ontology is RDF/XML serialized and designed for GraphDB and Protégé compatibility.</rdfs:comment>
+    <owl:versionInfo>1.0.0</owl:versionInfo>
+    <dc:source>Outputs/DI Glossary Creator Agent/business_glossary_data_dictionary.md</dc:source>
+    <dc:source>Inputs/Business Process Metrics Relationships.docx</dc:source>
+    <dcterms:created>2026-12-20</dcterms:created>
+    <dcterms:title>EnterpriseOntology.owl</dcterms:title>
+    <dcterms:description>Sales ontology preserving business entities, datatype properties, source mappings, metric semantics, and derivable inter-entity relationships from the glossary.</dcterms:description>
+    <eo:sourceGlossary>Outputs/DI Glossary Creator Agent/business_glossary_data_dictionary.md</eo:sourceGlossary>
+    <eo:sourceProcessDocument>Inputs/Business Process Metrics Relationships.docx</eo:sourceProcessDocument>
+    <eo:validationWarning>Business Process, Metrics &amp; Relationships source document could not be retrieved at the specified path; ontology generation proceeded with glossary as authoritative primary source and generated warnings captured as annotations.</eo:validationWarning>
+    <eo:validationWarning>No explicit process-level metrics, business rules, or documented cardinalities were available from the missing process document.</eo:validationWarning>
+    <eo:businessDomain>Sales</eo:businessDomain>
+    <eo:businessDomain>Quote-to-Booking</eo:businessDomain>
+  </owl:Ontology>
+
+  <!-- Annotation Properties -->
+  <owl:AnnotationProperty rdf:about="http://example.org/ontology-sales#businessDefinition"/>
+  <owl:AnnotationProperty rdf:about="http://example.org/ontology-sales#businessDescription"/>
+  <owl:AnnotationProperty rdf:about="http://example.org/ontology-sales#businessDomain"/>
+  <owl:AnnotationProperty rdf:about="http://example.org/ontology-sales#sourceGlossary"/>
+  <owl:AnnotationProperty rdf:about="http://example.org/ontology-sales#sourceProcessDocument"/>
+  <owl:AnnotationProperty rdf:about="http://example.org/ontology-sales#sourceEntity"/>
+  <owl:AnnotationProperty rdf:about="http://example.org/ontology-sales#sourceAttribute"/>
+  <owl:AnnotationProperty rdf:about="http://example.org/ontology-sales#sourceTable"/>
+  <owl:AnnotationProperty rdf:about="http://example.org/ontology-sales#sourceColumn"/>
+  <owl:AnnotationProperty rdf:about="http://example.org/ontology-sales#sourceDataType"/>
+  <owl:AnnotationProperty rdf:about="http://example.org/ontology-sales#sourceRelationship"/>
+  <owl:AnnotationProperty rdf:about="http://example.org/ontology-sales#metricDefinition"/>
+  <owl:AnnotationProperty rdf:about="http://example.org/ontology-sales#governanceNote"/>
+  <owl:AnnotationProperty rdf:about="http://example.org/ontology-sales#validationWarning"/>
+
+  <!-- Core Classes -->
+  <owl:Class rdf:about="http://example.org/ontology-sales#DomainConcept">
+    <rdfs:label>Domain Concept</rdfs:label>
+    <rdfs:comment>Top-level concept for business semantics in the enterprise sales ontology.</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  </owl:Class>
+
+  <owl:Class rdf:about="http://example.org/ontology-sales#BusinessEntity">
+    <rdfs:label>Business Entity</rdfs:label>
+    <rdfs:comment>Generic parent class for entities identified from the business glossary.</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://example.org/ontology-sales#DomainConcept"/>
+  </owl:Class>
+
+  <owl:Class rdf:about="http://example.org/ontology-sales#Dimension">
+    <rdfs:label>Dimension</rdfs:label>
+    <rdfs:comment>Analytical dimension entity used to classify or describe facts.</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://example.org/ontology-sales#BusinessEntity"/>
+  </owl:Class>
+
+  <owl:Class rdf:about="http://example.org/ontology-sales#Fact">
+    <rdfs:label>Fact</rdfs:label>
+    <rdfs:comment>Transactional fact entity used to capture measurable business events.</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://example.org/ontology-sales#BusinessEntity"/>
+  </owl:Class>
+
+  <owl:Class rdf:about="http://example.org/ontology-sales#Transaction">
+    <rdfs:label>Transaction</rdfs:label>
+    <rdfs:comment>Business event or transaction recorded for operational or analytical use.</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://example.org/ontology-sales#BusinessEntity"/>
+  </owl:Class>
+
+  <owl:Class rdf:about="http://example.org/ontology-sales#ProcessEntity">
+    <rdfs:label>Process Entity</rdfs:label>
+    <rdfs:comment>Entity participating in business processes. Retained for extensibility because the process document was unavailable.</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://example.org/ontology-sales#BusinessEntity"/>
+  </owl:Class>
+
+  <!-- Business Classes -->
+  <owl:Class rdf:about="http://example.org/ontology-sales#Contract">
+    <rdfs:label>Contract</rdfs:label>
+    <rdfs:comment>Stores descriptive contract attributes used to classify bookings by contract structure, duration, renewal behavior, and coverage level.</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://example.org/ontology-sales#Dimension"/>
+    <eo:businessDefinition>Stores descriptive contract attributes used to classify bookings by contract structure, duration, renewal behavior, and coverage level.</eo:businessDefinition>
+    <eo:businessDomain>Contracts</eo:businessDomain>
+    <eo:sourceEntity>Contract Dimension</eo:sourceEntity>
+    <eo:sourceTable>quotetobooking.dim_contract</eo:sourceTable>
+    <eo:sourceGlossary>Outputs/DI Glossary Creator Agent/business_glossary_data_dictionary.md</eo:sourceGlossary>
+  </owl:Class>
+
+  <owl:Class rdf:about="http://example.org/ontology-sales#Customer">
+    <rdfs:label>Customer</rdfs:label>
+    <rdfs:comment>Stores customer master data used to analyze bookings by customer identity, segment, industry, tier, and headquarters location.</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://example.org/ontology-sales#Dimension"/>
+    <eo:businessDefinition>Stores customer master data used to analyze bookings by customer identity, segment, industry, tier, and headquarters location.</eo:businessDefinition>
+    <eo:businessDomain>Customers</eo:businessDomain>
+    <eo:sourceEntity>Customer Dimension</eo:sourceEntity>
+    <eo:sourceTable>quotetobooking.dim_customer</eo:sourceTable>
+    <eo:sourceGlossary>Outputs/DI Glossary Creator Agent/business_glossary_data_dictionary.md</eo:sourceGlossary>
+  </owl:Class>
+
+  <owl:Class rdf:about="http://example.org/ontology-sales#Date">
+    <rdfs:label>Date</rdfs:label>
+    <rdfs:comment>Stores calendar and fiscal date attributes used to analyze bookings over time by date, month, quarter, and year.</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://example.org/ontology-sales#Dimension"/>
+    <eo:businessDefinition>Stores calendar and fiscal date attributes used to analyze bookings over time by date, month, quarter, and year.</eo:businessDefinition>
+    <eo:businessDomain>Time</eo:businessDomain>
+    <eo:sourceEntity>Date Dimension</eo:sourceEntity>
+    <eo:sourceTable>quotetobooking.dim_date</eo:sourceTable>
+    <eo:sourceGlossary>Outputs/DI Glossary Creator Agent/business_glossary_data_dictionary.md</eo:sourceGlossary>
+  </owl:Class>
+
+  <owl:Class rdf:about="http://example.org/ontology-sales#Geography">
+    <rdfs:label>Geography</rdfs:label>
+    <rdfs:comment>Stores geographic classifications used to analyze bookings by region, theater, and country.</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://example.org/ontology-sales#Dimension"/>
+    <eo:businessDefinition>Stores geographic classifications used to analyze bookings by region, theater, and country.</eo:businessDefinition>
+    <eo:businessDomain>Geography</eo:businessDomain>
+    <eo:sourceEntity>Geography Dimension</eo:sourceEntity>
+    <eo:sourceTable>quotetobooking.dim_geography</eo:sourceTable>
+    <eo:sourceGlossary>Outputs/DI Glossary Creator Agent/business_glossary_data_dictionary.md</eo:sourceGlossary>
+  </owl:Class>
+
+  <owl:Class rdf:about="http://example.org/ontology-sales#Partner">
+    <rdfs:label>Partner</rdfs:label>
+    <rdfs:comment>Stores channel partner attributes used to analyze bookings by partner identity, partner type, tier, and route to market.</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://example.org/ontology-sales#Dimension"/>
+    <eo:businessDefinition>Stores channel partner attributes used to analyze bookings by partner identity, partner type, tier, and route to market.</eo:businessDefinition>
+    <eo:businessDomain>Partners</eo:businessDomain>
+    <eo:sourceEntity>Partner Dimension</eo:sourceEntity>
+    <eo:sourceTable>quotetobooking.dim_partner</eo:sourceTable>
+    <eo:sourceGlossary>Outputs/DI Glossary Creator Agent/business_glossary_data_dictionary.md</eo:sourceGlossary>
+  </owl:Class>
+
+  <owl:Class rdf:about="http://example.org/ontology-sales#Product">
+    <rdfs:label>Product</rdfs:label>
+    <rdfs:comment>Stores product master data used to analyze bookings by product, family, technology domain, offer type, and business entity.</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://example.org/ontology-sales#Dimension"/>
+    <eo:businessDefinition>Stores product master data used to analyze bookings by product, family, technology domain, offer type, and business entity.</eo:businessDefinition>
+    <eo:businessDomain>Products</eo:businessDomain>
+    <eo:sourceEntity>Product Dimension</eo:sourceEntity>
+    <eo:sourceTable>quotetobooking.dim_product</eo:sourceTable>
+    <eo:sourceGlossary>Outputs/DI Glossary Creator Agent/business_glossary_data_dictionary.md</eo:sourceGlossary>
+  </owl:Class>
+
+  <owl:Class rdf:about="http://example.org/ontology-sales#SalesRepresentative">
+    <rdfs:label>Sales Representative</rdfs:label>
+    <rdfs:comment>Stores sales representative attributes used to analyze bookings by seller identity, role, team, and covered segment.</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://example.org/ontology-sales#Dimension"/>
+    <eo:businessDefinition>Stores sales representative attributes used to analyze bookings by seller identity, role, team, and covered segment.</eo:businessDefinition>
+    <eo:businessDomain>Sales</eo:businessDomain>
+    <eo:sourceEntity>Sales Representative Dimension</eo:sourceEntity>
+    <eo:sourceTable>quotetobooking.dim_sales_rep</eo:sourceTable>
+    <eo:sourceGlossary>Outputs/DI Glossary Creator Agent/business_glossary_data_dictionary.md</eo:sourceGlossary>
+  </owl:Class>
+
+  <owl:Class rdf:about="http://example.org/ontology-sales#Booking">
+    <rdfs:label>Booking</rdfs:label>
+    <rdfs:comment>Stores transactional booking records for customer orders, including associated dimensions, quantities, pricing, discounts, and contract value metrics.</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://example.org/ontology-sales#Fact"/>
+    <rdfs:subClassOf rdf:resource="http://example.org/ontology-sales#Transaction"/>
+    <rdfs:subClassOf rdf:resource="http://example.org/ontology-sales#ProcessEntity"/>
+    <eo:businessDefinition>Stores transactional booking records for customer orders, including associated dimensions, quantities, pricing, discounts, and contract value metrics.</eo:businessDefinition>
+    <eo:businessDomain>Sales Transactions</eo:businessDomain>
+    <eo:sourceEntity>Bookings Fact</eo:sourceEntity>
+    <eo:sourceTable>quotetobooking.fact_bookings</eo:sourceTable>
+    <eo:sourceGlossary>Outputs/DI Glossary Creator Agent/business_glossary_data_dictionary.md</eo:sourceGlossary>
+  </owl:Class>
+
+  <owl:AllDisjointClasses>
+    <owl:members rdf:parseType="Collection">
+      <rdf:Description rdf:about="http://example.org/ontology-sales#Contract"/>
+      <rdf:Description rdf:about="http://example.org/ontology-sales#Customer"/>
+      <rdf:Description rdf:about="http://example.org/ontology-sales#Date"/>
+      <rdf:Description rdf:about="http://example.org/ontology-sales#Geography"/>
+      <rdf:Description rdf:about="http://example.org/ontology-sales#Partner"/>
+      <rdf:Description rdf:about="http://example.org/ontology-sales#Product"/>
+      <rdf:Description rdf:about="http://example.org/ontology-sales#SalesRepresentative"/>
+      <rdf:Description rdf:about="http://example.org/ontology-sales#Booking"/>
+    </owl:members>
+  </owl:AllDisjointClasses>
+
+  <!-- Object Properties -->
+  <owl:ObjectProperty rdf:about="http://example.org/ontology-sales#hasContract">
+    <rdfs:label>has contract</rdfs:label>
+    <rdfs:comment>Relates a booking to the contract dimension record referenced by contract_key.</rdfs:comment>
+    <rdfs:domain rdf:resource="http://example.org/ontology-sales#Booking"/>
+    <rdfs:range rdf:resource="http://example.org/ontology-sales#Contract"/>
+    <owl:inverseOf rdf:resource="http://example.org/ontology-sales#isContractOfBooking"/>
+    <eo:businessDefinition>Foreign key relationship from booking transaction to contract dimension.</eo:businessDefinition>
+    <eo:sourceRelationship>fact_bookings.contract_key -&gt; dim_contract.contract_key</eo:sourceRelationship>
+    <eo:sourceTable>quotetobooking.fact_bookings</eo:sourceTable>
+    <eo:sourceColumn>contract_key</eo:sourceColumn>
+    <eo:sourceGlossary>Outputs/DI Glossary Creator Agent/business_glossary_data_dictionary.md</eo:sourceGlossary>
+  </owl:ObjectProperty>
+
+  <owl:ObjectProperty rdf:about="http://example.org/ontology-sales#isContractOfBooking">
+    <rdfs:label>is contract of booking</rdfs:label>
+    <rdfs:comment>Inverse relationship from contract to booking.</rdfs:comment>
+    <rdfs:domain rdf:resource="http://example.org/ontology-sales#Contract"/>
+    <rdfs:range rdf:resource="http://example.org/ontology-sales#Booking"/>
+  </owl:ObjectProperty>
+
+  <owl:ObjectProperty rdf:about="http://example.org/ontology-sales#hasCustomer">
+    <rdfs:label>has customer</rdfs:label>
+    <rdfs:comment>Relates a booking to the customer dimension record referenced by customer_key.</rdfs:comment>
+    <rdfs:domain rdf:resource="http://example.org/ontology-sales#Booking"/>
+    <rdfs:range rdf:resource="http://example.org/ontology-sales#Customer"/>
+    <owl:inverseOf rdf:resource="http://example.org/ontology-sales#isCustomerOfBooking"/>
+    <eo:businessDefinition>Foreign key relationship from booking transaction to customer dimension.</eo:businessDefinition>
+    <eo:sourceRelationship>fact_bookings.customer_key -&gt; dim_customer.customer_key</eo:sourceRelationship>
+    <eo:sourceTable>quotetobooking.fact_bookings</eo:sourceTable>
+    <eo:sourceColumn>customer_key</eo:sourceColumn>
+    <eo:sourceGlossary>Outputs/DI Glossary Creator Agent/business_glossary_data_dictionary.md</eo:sourceGlossary>
+  </owl:ObjectProperty>
+
+  <owl:ObjectProperty rdf:about="http://example.org/ontology-sales#isCustomerOfBooking">
+    <rdfs:label>is customer of booking</rdfs:label>
+    <rdfs:domain rdf:resource="http://example.org/ontology-sales#Customer"/>
+    <rdfs:range rdf:resource="http://example.org/ontology-sales#Booking"/>
+  </owl:ObjectProperty>
+
+  <owl:ObjectProperty rdf:about="http://example.org/ontology-sales#hasBookingDate">
+    <rdfs:label>has booking date</rdfs:label>
+    <rdfs:comment>Relates a booking to the date dimension record referenced by date_key.</rdfs:comment>
+    <rdfs:domain rdf:resource="http://example.org/ontology-sales#Booking"/>
+    <rdfs:range rdf:resource="http://example.org/ontology-sales#Date"/>
+    <owl:inverseOf rdf:resource="http://example.org/ontology-sales#isDateOfBooking"/>
+    <eo:businessDefinition>Foreign key relationship from booking transaction to date dimension.</eo:businessDefinition>
+    <eo:sourceRelationship>fact_bookings.date_key -&gt; dim_date.date_key</eo:sourceRelationship>
+    <eo:sourceTable>quotetobooking.fact_bookings</eo:sourceTable>
+    <eo:sourceColumn>date_key</eo:sourceColumn>
+    <eo:sourceGlossary>Outputs/DI Glossary Creator Agent/business_glossary_data_dictionary.md</eo:sourceGlossary>
+  </owl:ObjectProperty>
+
+  <owl:ObjectProperty rdf:about="http://example.org/ontology-sales#isDateOfBooking">
+    <rdfs:label>is date of booking</rdfs:label>
+    <rdfs:domain rdf:resource="http://example.org/ontology-sales#Date"/>
+    <rdfs:range rdf:resource="http://example.org/ontology-sales#Booking"/>
+  </owl:ObjectProperty>
+
+  <owl:ObjectProperty rdf:about="http://example.org/ontology-sales#hasGeography">
+    <rdfs:label>has geography</rdfs:label>
+    <rdfs:comment>Relates a booking to the geography dimension record referenced by geography_key.</rdfs:comment>
+    <rdfs:domain rdf:resource="http://example.org/ontology-sales#Booking"/>
+    <rdfs:range rdf:resource="http://example.org/ontology-sales#Geography"/>
+    <owl:inverseOf rdf:resource="http://example.org/ontology-sales#isGeographyOfBooking"/>
+    <eo:businessDefinition>Foreign key relationship from booking transaction to geography dimension.</eo:businessDefinition>
+    <eo:sourceRelationship>fact_bookings.geography_key -&gt; dim_geography.geography_key</eo:sourceRelationship>
+    <eo:sourceTable>quotetobooking.fact_bookings</eo:sourceTable>
+    <eo:sourceColumn>geography_key</eo:sourceColumn>
+    <eo:sourceGlossary>Outputs/DI Glossary Creator Agent/business_glossary_data_dictionary.md</eo:sourceGlossary>
+  </owl:ObjectProperty>
+
+  <owl:ObjectProperty rdf:about="http://example.org/ontology-sales#isGeographyOfBooking">
+    <rdfs:label>is geography of booking</rdfs:label>
+    <rdfs:domain rdf:resource="http://example.org/ontology-sales#Geography"/>
+    <rdfs:range rdf:resource="http://example.org/ontology-sales#Booking"/>
+  </owl:ObjectProperty>
+
+  <owl:ObjectProperty rdf:about="http://example.org/ontology-sales#hasPartner">
+    <rdfs:label>has partner</rdfs:label>
+    <rdfs:comment>Relates a booking to the partner dimension record referenced by partner_key.</rdfs:comment>
+    <rdfs:domain rdf:resource="http://example.org/ontology-sales#Booking"/>
+    <rdfs:range rdf:resource="http://example.org/ontology-sales#Partner"/>
+    <owl:inverseOf rdf:resource="http://example.org/ontology-sales#isPartnerOfBooking"/>
+    <eo:businessDefinition>Foreign key relationship from booking transaction to partner dimension.</eo:businessDefinition>
+    <eo:sourceRelationship>fact_bookings.partner_key -&gt; dim_partner.partner_key</eo:sourceRelationship>
+    <eo:sourceTable>quotetobooking.fact_bookings</eo:sourceTable>
+    <eo:sourceColumn>partner_key</eo:sourceColumn>
+    <eo:sourceGlossary>Outputs/DI Glossary Creator Agent/business_glossary_data_dictionary.md</eo:sourceGlossary>
+  </owl:ObjectProperty>
+
+  <owl:ObjectProperty rdf:about="http://example.org/ontology-sales#isPartnerOfBooking">
+    <rdfs:label>is partner of booking</rdfs:label>
+    <rdfs:domain rdf:resource="http://example.org/ontology-sales#Partner"/>
+    <rdfs:range rdf:resource="http://example.org/ontology-sales#Booking"/>
+  </owl:ObjectProperty>
+
+  <owl:ObjectProperty rdf:about="http://example.org/ontology-sales#hasProduct">
+    <rdfs:label>has product</rdfs:label>
+    <rdfs:comment>Relates a booking to the product dimension record referenced by product_key.</rdfs:comment>
+    <rdfs:domain rdf:resource="http://example.org/ontology-sales#Booking"/>
+    <rdfs:range rdf:resource="http://example.org/ontology-sales#Product"/>
+    <owl:inverseOf rdf:resource="http://example.org/ontology-sales#isProductOfBooking"/>
+    <eo:businessDefinition>Foreign key relationship from booking transaction to product dimension.</eo:businessDefinition>
+    <eo:sourceRelationship>fact_bookings.product_key -&gt; dim_product.product_key</eo:sourceRelationship>
+    <eo:sourceTable>quotetobooking.fact_bookings</eo:sourceTable>
+    <eo:sourceColumn>product_key</eo:sourceColumn>
+    <eo:sourceGlossary>Outputs/DI Glossary Creator Agent/business_glossary_data_dictionary.md</eo:sourceGlossary>
+  </owl:ObjectProperty>
+
+  <owl:ObjectProperty rdf:about="http://example.org/ontology-sales#isProductOfBooking">
+    <rdfs:label>is product of booking</rdfs:label>
+    <rdfs:domain rdf:resource="http://example.org/ontology-sales#Product"/>
+    <rdfs:range rdf:resource="http://example.org/ontology-sales#Booking"/>
+  </owl:ObjectProperty>
+
+  <owl:ObjectProperty rdf:about="http://example.org/ontology-sales#hasSalesRepresentative">
+    <rdfs:label>has sales representative</rdfs:label>
+    <rdfs:comment>Relates a booking to the sales representative dimension record referenced by sales_rep_key.</rdfs:comment>
+    <rdfs:domain rdf:resource="http://example.org/ontology-sales#Booking"/>
+    <rdfs:range rdf:resource="http://example.org/ontology-sales#SalesRepresentative"/>
+    <owl:inverseOf rdf:resource="http://example.org/ontology-sales#isSalesRepresentativeOfBooking"/>
+    <eo:businessDefinition>Foreign key relationship from booking transaction to sales representative dimension.</eo:businessDefinition>
+    <eo:sourceRelationship>fact_bookings.sales_rep_key -&gt; dim_sales_rep.sales_rep_key</eo:sourceRelationship>
+    <eo:sourceTable>quotetobooking.fact_bookings</eo:sourceTable>
+    <eo:sourceColumn>sales_rep_key</eo:sourceColumn>
+    <eo:sourceGlossary>Outputs/DI Glossary Creator Agent/business_glossary_data_dictionary.md</eo:sourceGlossary>
+  </owl:ObjectProperty>
+
+  <owl:ObjectProperty rdf:about="http://example.org/ontology-sales#isSalesRepresentativeOfBooking">
+    <rdfs:label>is sales representative of booking</rdfs:label>
+    <rdfs:domain rdf:resource="http://example.org/ontology-sales#SalesRepresentative"/>
+    <rdfs:range rdf:resource="http://example.org/ontology-sales#Booking"/>
+  </owl:ObjectProperty>
+
+  <!-- Datatype Properties: Contract -->
+  <owl:DatatypeProperty rdf:about="http://example.org/ontology-sales#contractKey">
+    <rdfs:label>contract key</rdfs:label>
+    <rdfs:comment>Unique surrogate key for the contract record used to join contract details to booking transactions.</rdfs:comment>
+    <rdfs:domain rdf:resource="http://example.org/ontology-sales#Contract"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    <eo:businessDefinition>Unique surrogate key for the contract record used to join contract details to booking transactions.</eo:businessDefinition>
+    <eo:sourceEntity>Contract Dimension</eo:sourceEntity>
+    <eo:sourceAttribute>Contract Key</eo:sourceAttribute>
+    <eo:sourceTable>quotetobooking.dim_contract</eo:sourceTable>
+    <eo:sourceColumn>contract_key</eo:sourceColumn>
+    <eo:sourceDataType>integer</eo:sourceDataType>
+    <eo:businessDomain>Contracts</eo:businessDomain>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="http://example.org/ontology-sales#contractType">
+    <rdfs:label>contract type</rdfs:label>
+    <rdfs:comment>Type of customer contract or service agreement associated with the booking.</rdfs:comment>
+    <rdfs:domain rdf:resource="http://example.org/ontology-sales#Contract"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <eo:businessDefinition>Type of customer contract or service agreement associated with the booking.</eo:businessDefinition>
+    <eo:sourceEntity>Contract Dimension</eo:sourceEntity>
+    <eo:sourceAttribute>Contract Type</eo:sourceAttribute>
+    <eo:sourceTable>quotetobooking.dim_contract</eo:sourceTable>
+    <eo:sourceColumn>contract_type</eo:sourceColumn>
+    <eo:sourceDataType>character varying(40)</eo:sourceDataType>
+    <eo:businessDomain>Contracts</eo:businessDomain>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="http://example.org/ontology-sales#termMonths">
+    <rdfs:label>contract term months</rdfs:label>
+    <rdfs:comment>Number of months covered by the contract term.</rdfs:comment>
+    <rdfs:domain rdf:resource="http://example.org/ontology-sales#Contract"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    <eo:businessDefinition>Number of months covered by the contract term.</eo:businessDefinition>
+    <eo:sourceEntity>Contract Dimension</eo:sourceEntity>
+    <eo:sourceAttribute>Contract Term Months</eo:sourceAttribute>
+    <eo:sourceTable>quotetobooking.dim_contract</eo:sourceTable>
+    <eo:sourceColumn>term_months</eo:sourceColumn>
+    <eo:sourceDataType>integer</eo:sourceDataType>
+    <eo:businessDomain>Contracts</eo:businessDomain>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="http://example.org/ontology-sales#autoRenewFlag">
+    <rdfs:label>auto renew flag</rdfs:label>
+    <rdfs:comment>Indicates whether the contract is set to renew automatically at the end of its term.</rdfs:comment>
+    <rdfs:domain rdf:resource="http://example.org/ontology-sales#Contract"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <eo:businessDefinition>Indicates whether the contract is set to renew automatically at the end of its term.</eo:businessDefinition>
+    <eo:sourceEntity>Contract Dimension</eo:sourceEntity>
+    <eo:sourceAttribute>Auto Renew Flag</eo:sourceAttribute>
+    <eo:sourceTable>quotetobooking.dim_contract</eo:sourceTable>
+    <eo:sourceColumn>auto_renew_flag</eo:sourceColumn>
+    <eo:sourceDataType>character(1)</eo:sourceDataType>
+    <eo:businessDomain>Contracts</eo:businessDomain>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="http://example.org/ontology-sales#coverageLevel">
+    <rdfs:label>coverage level</rdfs:label>
+    <rdfs:comment>Service or support coverage level provided under the contract.</rdfs:comment>
+    <rdfs:domain rdf:resource="http://example.org/ontology-sales#Contract"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <eo:businessDefinition>Service or support coverage level provided under the contract.</eo:businessDefinition>
+    <eo:sourceEntity>Contract Dimension</eo:sourceEntity>
+    <eo:sourceAttribute>Coverage Level</eo:sourceAttribute>
+    <eo:sourceTable>quotetobooking.dim_contract</eo:sourceTable>
+    <eo:sourceColumn>coverage_level</eo:sourceColumn>
+    <eo:sourceDataType>character varying(20)</eo:sourceDataType>
+    <eo:businessDomain>Contracts</eo:businessDomain>
+  </owl:DatatypeProperty>
+
+  <!-- Datatype Properties: Customer -->
+  <owl:DatatypeProperty rdf:about="http://example.org/ontology-sales#customerKey">
+    <rdfs:label>customer key</rdfs:label>
+    <rdfs:comment>Unique surrogate key for the customer record used to join customer details to booking transactions.</rdfs:comment>
+    <rdfs:domain rdf:resource="http://example.org/ontology-sales#Customer"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    <eo:businessDefinition>Unique surrogate key for the customer record used to join customer details to booking transactions.</eo:businessDefinition>
+    <eo:sourceEntity>Customer Dimension</eo:sourceEntity>
+    <eo:sourceAttribute>Customer Key</eo:sourceAttribute>
+    <eo:sourceTable>quotetobooking.dim_customer</eo:sourceTable>
+    <eo:sourceColumn>customer_key</eo:sourceColumn>
+    <eo:sourceDataType>integer</eo:sourceDataType>
+    <eo:businessDomain>Customers</eo:businessDomain>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="http://example.org/ontology-sales#customerId">
+    <rdfs:label>customer identifier</rdfs:label>
+    <rdfs:comment>Business identifier assigned to the customer account.</rdfs:comment>
+    <rdfs:domain rdf:resource="http://example.org/ontology-sales#Customer"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <eo:businessDefinition>Business identifier assigned to the customer account.</eo:businessDefinition>
+    <eo:sourceEntity>Customer Dimension</eo:sourceEntity>
+    <eo:sourceAttribute>Customer Identifier</eo:sourceAttribute>
+    <eo:sourceTable>quotetobooking.dim_customer</eo:sourceTable>
+    <eo:sourceColumn>customer_id</eo:sourceColumn>
+    <eo:sourceDataType>character varying(20)</eo:sourceDataType>
+    <eo:businessDomain>Customers</eo:businessDomain>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="http://example.org/ontology-sales#customerName">
+    <rdfs:label>customer name</rdfs:label>
+    <rdfs:comment>Name of the customer account or organization.</rdfs:comment>
+    <rdfs:domain rdf:resource="http://example.org/ontology-sales#Customer"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <eo:businessDefinition>Name of the customer account or organization.</eo:businessDefinition>
+    <eo:sourceEntity>Customer Dimension</eo:sourceEntity>
+    <eo:sourceAttribute>Customer Name</eo:sourceAttribute>
+    <eo:sourceTable>quotetobooking.dim_customer</eo:sourceTable>
+    <eo:sourceColumn>customer_name</eo:sourceColumn>
+    <eo:sourceDataType>character varying(80)</eo:sourceDataType>
+    <eo:businessDomain>Customers</eo:businessDomain>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="http://example.org/ontology-sales#segment">
+    <rdfs:label>customer segment</rdfs:label>
+    <rdfs:comment>Market segment to which the customer belongs, such as enterprise, service provider, or public sector.</rdfs:comment>
+    <rdfs:domain rdf:resource="http://example.org/ontology-sales#Customer"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <eo:businessDefinition>Market segment to which the customer belongs, such as enterprise, service provider, or public sector.</eo:businessDefinition>
+    <eo:sourceEntity>Customer Dimension</eo:sourceEntity>
+    <eo:sourceAttribute>Customer Segment</eo:sourceAttribute>
+    <eo:sourceTable>quotetobooking.dim_customer</eo:sourceTable>
+    <eo:sourceColumn>segment</eo:sourceColumn>
+    <eo:sourceDataType>character varying(30)</eo:sourceDataType>
+    <eo:businessDomain>Customers</eo:businessDomain>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="http://example.org/ontology-sales#industry">
+    <rdfs:label>industry</rdfs:label>
+    <rdfs:comment>Industry classification of the customer account.</rdfs:comment>
+    <rdfs:domain rdf:resource="http://example.org/ontology-sales#Customer"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <eo:businessDefinition>Industry classification of the customer account.</eo:businessDefinition>
+    <eo:sourceEntity>Customer Dimension</eo:sourceEntity>
+    <eo:sourceAttribute>Industry</eo:sourceAttribute>
+    <eo:sourceTable>quotetobooking.dim_customer</eo:sourceTable>
+    <eo:sourceColumn>industry</eo:sourceColumn>
+    <eo:sourceDataType>character varying(40)</eo:sourceDataType>
+    <eo:businessDomain>Customers</eo:businessDomain>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="http://example.org/ontology-sales#accountTier">
+    <rdfs:label>account tier</rdfs:label>
+    <rdfs:comment>Strategic classification of the customer account based on business importance or growth potential.</rdfs:comment>
+    <rdfs:domain rdf:resource="http://example.org/ontology-sales#Customer"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <eo:businessDefinition>Strategic classification of the customer account based on business importance or growth potential.</eo:businessDefinition>
+    <eo:sourceEntity>Customer Dimension</eo:sourceEntity>
+    <eo:sourceAttribute>Account Tier</eo:sourceAttribute>
+    <eo:sourceTable>quotetobooking.dim_customer</eo:sourceTable>
+    <eo:sourceColumn>account_tier</eo:sourceColumn>
+    <eo:sourceDataType>character varying(20)</eo:sourceDataType>
+    <eo:businessDomain>Customers</eo:businessDomain>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="http://example.org/ontology-sales#hqCountry">
+    <rdfs:label>headquarters country</rdfs:label>
+    <rdfs:comment>Country where the customer’s headquarters is located.</rdfs:comment>
+    <rdfs:domain rdf:resource="http://example.org/ontology-sales#Customer"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <eo:businessDefinition>Country where the customer’s headquarters is located.</eo:businessDefinition>
+    <eo:sourceEntity>Customer Dimension</eo:sourceEntity>
+    <eo:sourceAttribute>Headquarters Country</eo:sourceAttribute>
+    <eo:sourceTable>quotetobooking.dim_customer</eo:sourceTable>
+    <eo:sourceColumn>hq_country</eo:sourceColumn>
+    <eo:sourceDataType>character varying(40)</eo:sourceDataType>
+    <eo:businessDomain>Customers</eo:businessDomain>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="http://example.org/ontology-sales#hqRegion">
+    <rdfs:label>headquarters region</rdfs:label>
+    <rdfs:comment>Geographic region where the customer’s headquarters is located.</rdfs:comment>
+    <rdfs:domain rdf:resource="http://example.org/ontology-sales#Customer"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <eo:businessDefinition>Geographic region where the customer’s headquarters is located.</eo:businessDefinition>
+    <eo:sourceEntity>Customer Dimension</eo:sourceEntity>
+    <eo:sourceAttribute>Headquarters Region</eo:sourceAttribute>
+    <eo:sourceTable>quotetobooking.dim_customer</eo:sourceTable>
+    <eo:sourceColumn>hq_region</eo:sourceColumn>
+    <eo:sourceDataType>character varying(20)</eo:sourceDataType>
+    <eo:businessDomain>Customers</eo:businessDomain>
+  </owl:DatatypeProperty>
+
+  <!-- Datatype Properties: Date -->
+  <owl:DatatypeProperty rdf:about="http://example.org/ontology-sales#dateKey">
+    <rdfs:label>date key</rdfs:label>
+    <rdfs:comment>Numeric surrogate or formatted date key used to join time attributes to booking transactions.</rdfs:comment>
+    <rdfs:domain rdf:resource="http://example.org/ontology-sales#Date"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    <eo:businessDefinition>Numeric surrogate or formatted date key used to join time attributes to booking transactions.</eo:businessDefinition>
+    <eo:sourceEntity>Date Dimension</eo:sourceEntity>
+    <eo:sourceAttribute>Date Key</eo:sourceAttribute>
+    <eo:sourceTable>quotetobooking.dim_date</eo:sourceTable>
+    <eo:sourceColumn>date_key</eo:sourceColumn>
+    <eo:sourceDataType>integer</eo:sourceDataType>
+    <eo:businessDomain>Time</eo:businessDomain>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="http://example.org/ontology-sales#fullDate">
+    <rdfs:label>full date</rdfs:label>
+    <rdfs:comment>Actual calendar date represented by the date record.</rdfs:comment>
+    <rdfs:domain rdf:resource="http://example.org/ontology-sales#Date"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#date"/>
+    <eo:businessDefinition>Actual calendar date represented by the date record.</eo:businessDefinition>
+    <eo:sourceEntity>Date Dimension</eo:sourceEntity>
+    <eo:sourceAttribute>Full Date</eo:sourceAttribute>
+    <eo:sourceTable>quotetobooking.dim_date</eo:sourceTable>
+    <eo:sourceColumn>full_date</eo:sourceColumn>
+    <eo:sourceDataType>date</eo:sourceDataType>
+    <eo:businessDomain>Time</eo:businessDomain>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="http://example.org/ontology-sales#monthName">
+    <rdfs:label>month name</rdfs:label>
+    <rdfs:comment>Name of the calendar month for the date.</rdfs:comment>
+    <rdfs:domain rdf:resource="http://example.org/ontology-sales#Date"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <eo:businessDefinition>Name of the calendar month for the date.</eo:businessDefinition>
+    <eo:sourceEntity>Date Dimension</eo:sourceEntity>
+    <eo:sourceAttribute>Month Name</eo:sourceAttribute>
+    <eo:sourceTable>quotetobooking.dim_date</eo:sourceTable>
+    <eo:sourceColumn>month_name</eo:sourceColumn>
+    <eo:sourceDataType>character varying(12)</eo:sourceDataType>
+    <eo:businessDomain>Time</eo:businessDomain>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="http://example.org/ontology-sales#calendarYear">
+    <rdfs:label>calendar year</rdfs:label>
+    <rdfs:comment>Calendar year corresponding to the date.</rdfs:comment>
+    <rdfs:domain rdf:resource="http://example.org/ontology-sales#Date"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    <eo:businessDefinition>Calendar year corresponding to the date.</eo:businessDefinition>
+    <eo:sourceEntity>Date Dimension</eo:sourceEntity>
+    <eo:sourceAttribute>Calendar Year</eo:sourceAttribute>
+    <eo:sourceTable>quotetobooking.dim_date</eo:sourceTable>
+    <eo:sourceColumn>calendar_year</eo:sourceColumn>
+    <eo:sourceDataType>integer</eo:sourceDataType>
+    <eo:businessDomain>Time</eo:businessDomain>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="http://example.org/ontology-sales#fiscalYear">
+    <rdfs:label>fiscal year</rdfs:label>
+    <rdfs:comment>Fiscal year corresponding to the date based on business reporting conventions.</rdfs:comment>
+    <rdfs:domain rdf:resource="http://example.org/ontology-sales#Date"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <eo:businessDefinition>Fiscal year corresponding to the date based on business reporting conventions.</eo:businessDefinition>
+    <eo:sourceEntity>Date Dimension</eo:sourceEntity>
+    <eo:sourceAttribute>Fiscal Year</eo:sourceAttribute>
+    <eo:sourceTable>quotetobooking.dim_date</eo:sourceTable>
+    <eo:sourceColumn>fiscal_year</eo:sourceColumn>
+    <eo:sourceDataType>character varying(6)</eo:sourceDataType>
+    <eo:businessDomain>Time</eo:businessDomain>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="http://example.org/ontology-sales#fiscalQuarter">
+    <rdfs:label>fiscal quarter</rdfs:label>
+    <rdfs:comment>Fiscal quarter corresponding to the date.</rdfs:comment>
+    <rdfs:domain rdf:resource="http://example.org/ontology-sales#Date"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <eo:businessDefinition>Fiscal quarter corresponding to the date.</eo:businessDefinition>
+    <eo:sourceEntity>Date Dimension</eo:sourceEntity>
+    <eo:sourceAttribute>Fiscal Quarter</eo:sourceAttribute>
+    <eo:sourceTable>quotetobooking.dim_date</eo:sourceTable>
+    <eo:sourceColumn>fiscal_quarter</eo:sourceColumn>
+    <eo:sourceDataType>character varying(10)</eo:sourceDataType>
+    <eo:businessDomain>Time</eo:businessDomain>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="http://example.org/ontology-sales#fiscalPeriodSequence">
+    <rdfs:label>fiscal period sequence</rdfs:label>
+    <rdfs:comment>Sequential number representing the fiscal reporting period in order.</rdfs:comment>
+    <rdfs:domain rdf:resource="http://example.org/ontology-sales#Date"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    <eo:businessDefinition>Sequential number representing the fiscal reporting period in order.</eo:businessDefinition>
+    <eo:sourceEntity>Date Dimension</eo:sourceEntity>
+    <eo:sourceAttribute>Fiscal Period Sequence</eo:sourceAttribute>
+    <eo:sourceTable>quotetobooking.dim_date</eo:sourceTable>
+    <eo:sourceColumn>fiscal_period_seq</eo:sourceColumn>
+    <eo:sourceDataType>integer</eo:sourceDataType>
+    <eo:businessDomain>Time</eo:businessDomain>
+  </owl:DatatypeProperty>
+
+  <!-- Datatype Properties: Geography -->
+  <owl:DatatypeProperty rdf:about="http://example.org/ontology-sales#geographyKey">
+    <rdfs:label>geography key</rdfs:label>
+    <rdfs:comment>Unique surrogate key for the geography record used to join geographic attributes to booking transactions.</rdfs:comment>
+    <rdfs:domain rdf:resource="http://example.org/ontology-sales#Geography"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    <eo:businessDefinition>Unique surrogate key for the geography record used to join geographic attributes to booking transactions.</eo:businessDefinition>
+    <eo:sourceEntity>Geography Dimension</eo:sourceEntity>
+    <eo:sourceAttribute>Geography Key</eo:sourceAttribute>
+    <eo:sourceTable>quotetobooking.dim_geography</eo:sourceTable>
+    <eo:sourceColumn>geography_key</eo:sourceColumn>
+    <eo:sourceDataType>integer</eo:sourceDataType>
+    <eo:businessDomain>Geography</eo:businessDomain>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="http://example.org/ontology-sales#region">
+    <rdfs:label>region</rdfs:label>
+    <rdfs:comment>High-level geographic reporting region for the booking or customer coverage area.</rdfs:comment>
+    <rdfs:domain rdf:resource="http://example.org/ontology-sales#Geography"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <eo:businessDefinition>High-level geographic reporting region for the booking or customer coverage area.</eo:businessDefinition>
+    <eo:sourceEntity>Geography Dimension</eo:sourceEntity>
+    <eo:sourceAttribute>Region</eo:sourceAttribute>
+    <eo:sourceTable>quotetobooking.dim_geography</eo:sourceTable>
+    <eo:sourceColumn>region</eo:sourceColumn>
+    <eo:sourceDataType>character varying(20)</eo:sourceDataType>
+    <eo:businessDomain>Geography</eo:businessDomain>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="http://example.org/ontology-sales#theater">
+    <rdfs:label>theater</rdfs:label>
+    <rdfs:comment>Sub-regional sales theater or operating area within a broader region.</rdfs:comment>
+    <rdfs:domain rdf:resource="http://example.org/ontology-sales#Geography"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <eo:businessDefinition>Sub-regional sales theater or operating area within a broader region.</eo:businessDefinition>
+    <eo:sourceEntity>Geography Dimension</eo:sourceEntity>
+    <eo:sourceAttribute>Theater</eo:sourceAttribute>
+    <eo:sourceTable>quotetobooking.dim_geography</eo:sourceTable>
+    <eo:sourceColumn>theater</eo:sourceColumn>
+    <eo:sourceDataType>character varying(30)</eo:sourceDataType>
+    <eo:businessDomain>Geography</eo:businessDomain>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="http://example.org/ontology-sales#country">
+    <rdfs:label>country</rdfs:label>
+    <rdfs:comment>Country associated with the geography record.</rdfs:comment>
+    <rdfs:domain rdf:resource="http://example.org/ontology-sales#Geography"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <eo:businessDefinition>Country associated with the geography record.</eo:businessDefinition>
+    <eo:sourceEntity>Geography Dimension</eo:sourceEntity>
+    <eo:sourceAttribute>Country</eo:sourceAttribute>
+    <eo:sourceTable>quotetobooking.dim_geography</eo:sourceTable>
+    <eo:sourceColumn>country</eo:sourceColumn>
+    <eo:sourceDataType>character varying(40)</eo:sourceDataType>
+    <eo:businessDomain>Geography</eo:businessDomain>
+  </owl:DatatypeProperty>
+
+  <!-- Datatype Properties: Partner -->
+  <owl:DatatypeProperty rdf:about="http://example.org/ontology-sales#partnerKey">
+    <rdfs:label>partner key</rdfs:label>
+    <rdfs:comment>Unique surrogate key for the partner record used to join partner details to booking transactions.</rdfs:comment>
+    <rdfs:domain rdf:resource="http://example.org/ontology-sales#Partner"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    <eo:businessDefinition>Unique surrogate key for the partner record used to join partner details to booking transactions.</eo:businessDefinition>
+    <eo:sourceEntity>Partner Dimension</eo:sourceEntity>
+    <eo:sourceAttribute>Partner Key</eo:sourceAttribute>
+    <eo:sourceTable>quotetobooking.dim_partner</eo:sourceTable>
+    <eo:sourceColumn>partner_key</eo:sourceColumn>
+    <eo:sourceDataType>integer</eo:sourceDataType>
+    <eo:businessDomain>Partners</eo:businessDomain>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="http://example.org/ontology-sales#partnerId">
+    <rdfs:label>partner identifier</rdfs:label>
+    <rdfs:comment>Business identifier assigned to the partner account.</rdfs:comment>
+    <rdfs:domain rdf:resource="http://example.org/ontology-sales#Partner"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <eo:businessDefinition>Business identifier assigned to the partner account.</eo:businessDefinition>
+    <eo:sourceEntity>Partner Dimension</eo:sourceEntity>
+    <eo:sourceAttribute>Partner Identifier</eo:sourceAttribute>
+    <eo:sourceTable>quotetobooking.dim_partner</eo:sourceTable>
+    <eo:sourceColumn>partner_id</eo:sourceColumn>
+    <eo:sourceDataType>character varying(20)</eo:sourceDataType>
+    <eo:businessDomain>Partners</eo:businessDomain>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="http://example.org/ontology-sales#partnerName">
+    <rdfs:label>partner name</rdfs:label>
+    <rdfs:comment>Name of the partner organization involved in the sale.</rdfs:comment>
+    <rdfs:domain rdf:resource="http://example.org/ontology-sales#Partner"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <eo:businessDefinition>Name of the partner organization involved in the sale.</eo:businessDefinition>
+    <eo:sourceEntity>Partner Dimension</eo:sourceEntity>
+    <eo:sourceAttribute>Partner Name</eo:sourceAttribute>
+    <eo:sourceTable>quotetobooking.dim_partner</eo:sourceTable>
+    <eo:sourceColumn>partner_name</eo:sourceColumn>
+    <eo:sourceDataType>character varying(60)</eo:sourceDataType>
+    <eo:businessDomain>Partners</eo:businessDomain>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="http://example.org/ontology-sales#partnerType">
+    <rdfs:label>partner type</rdfs:label>
+    <rdfs:comment>Classification of the partner, such as distributor, reseller, direct, or systems integrator.</rdfs:comment>
+    <rdfs:domain rdf:resource="http://example.org/ontology-sales#Partner"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <eo:businessDefinition>Classification of the partner, such as distributor, reseller, direct, or systems integrator.</eo:businessDefinition>
+    <eo:sourceEntity>Partner Dimension</eo:sourceEntity>
+    <eo:sourceAttribute>Partner Type</eo:sourceAttribute>
+    <eo:sourceTable>quotetobooking.dim_partner</eo:sourceTable>
+    <eo:sourceColumn>partner_type</eo:sourceColumn>
+    <eo:sourceDataType>character varying(30)</eo:sourceDataType>
+    <eo:businessDomain>Partners</eo:businessDomain>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="http://example.org/ontology-sales#partnerTier">
+    <rdfs:label>partner tier</rdfs:label>
+    <rdfs:comment>Program tier or status level assigned to the partner.</rdfs:comment>
+    <rdfs:domain rdf:resource="http://example.org/ontology-sales#Partner"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <eo:businessDefinition>Program tier or status level assigned to the partner.</eo:businessDefinition>
+    <eo:sourceEntity>Partner Dimension</eo:sourceEntity>
+    <eo:sourceAttribute>Partner Tier</eo:sourceAttribute>
+    <eo:sourceTable>quotetobooking.dim_partner</eo:sourceTable>
+    <eo:sourceColumn>partner_tier</eo:sourceColumn>
+    <eo:sourceDataType>character varying(30)</eo:sourceDataType>
+    <eo:businessDomain>Partners</eo:businessDomain>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="http://example.org/ontology-sales#routeToMarket">
+    <rdfs:label>route to market</rdfs:label>
+    <rdfs:comment>Sales channel path through which the booking is transacted, such as direct, reseller, or two-tier.</rdfs:comment>
+    <rdfs:domain rdf:resource="http://example.org/ontology-sales#Partner"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <eo:businessDefinition>Sales channel path through which the booking is transacted, such as direct, reseller, or two-tier.</eo:businessDefinition>
+    <eo:sourceEntity>Partner Dimension</eo:sourceEntity>
+    <eo:sourceAttribute>Route to Market</eo:sourceAttribute>
+    <eo:sourceTable>quotetobooking.dim_partner</eo:sourceTable>
+    <eo:sourceColumn>route_to_market</eo:sourceColumn>
+    <eo:sourceDataType>character varying(20)</eo:sourceDataType>
+    <eo:businessDomain>Partners</eo:businessDomain>
+  </owl:DatatypeProperty>
+
+  <!-- Datatype Properties: Product -->
+  <owl:DatatypeProperty rdf:about="http://example.org/ontology-sales#productKey">
+    <rdfs:label>product key</rdfs:label>
+    <rdfs:comment>Unique surrogate key for the product record used to join product details to booking transactions.</rdfs:comment>
+    <rdfs:domain rdf:resource="http://example.org/ontology-sales#Product"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    <eo:businessDefinition>Unique surrogate key for the product record used to join product details to booking transactions.</eo:businessDefinition>
+    <eo:sourceEntity>Product Dimension</eo:sourceEntity>
+    <eo:sourceAttribute>Product Key</eo:sourceAttribute>
+    <eo:sourceTable>quotetobooking.dim_product</eo:sourceTable>
+    <eo:sourceColumn>product_key</eo:sourceColumn>
+    <eo:sourceDataType>integer</eo:sourceDataType>
+    <eo:businessDomain>Products</eo:businessDomain>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="http://example.org/ontology-sales#productId">
+    <rdfs:label>product identifier</rdfs:label>
+    <rdfs:comment>Business identifier or SKU assigned to the product or offer.</rdfs:comment>
+    <rdfs:domain rdf:resource="http://example.org/ontology-sales#Product"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <eo:businessDefinition>Business identifier or SKU assigned to the product or offer.</eo:businessDefinition>
+    <eo:sourceEntity>Product Dimension</eo:sourceEntity>
+    <eo:sourceAttribute>Product Identifier</eo:sourceAttribute>
+    <eo:sourceTable>quotetobooking.dim_product</eo:sourceTable>
+    <eo:sourceColumn>product_id</eo:sourceColumn>
+    <eo:sourceDataType>character varying(30)</eo:sourceDataType>
+    <eo:businessDomain>Products</eo:businessDomain>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="http://example.org/ontology-sales#productName">
+    <rdfs:label>product name</rdfs:label>
+    <rdfs:comment>Descriptive name of the product or solution being booked.</rdfs:comment>
+    <rdfs:domain rdf:resource="http://example.org/ontology-sales#Product"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <eo:businessDefinition>Descriptive name of the product or solution being booked.</eo:businessDefinition>
+    <eo:sourceEntity>Product Dimension</eo:sourceEntity>
+    <eo:sourceAttribute>Product Name</eo:sourceAttribute>
+    <eo:sourceTable>quotetobooking.dim_product</eo:sourceTable>
+    <eo:sourceColumn>product_name</eo:sourceColumn>
+    <eo:sourceDataType>character varying(80)</eo:sourceDataType>
+    <eo:businessDomain>Products</eo:businessDomain>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="http://example.org/ontology-sales#productFamily">
+    <rdfs:label>product family</rdfs:label>
+    <rdfs:comment>Higher-level grouping of related products within the portfolio.</rdfs:comment>
+    <rdfs:domain rdf:resource="http://example.org/ontology-sales#Product"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <eo:businessDefinition>Higher-level grouping of related products within the portfolio.</eo:businessDefinition>
+    <eo:sourceEntity>Product Dimension</eo:sourceEntity>
+    <eo:sourceAttribute>Product Family</eo:sourceAttribute>
+    <eo:sourceTable>quotetobooking.dim_product</eo:sourceTable>
+    <eo:sourceColumn>product_family</eo:sourceColumn>
+    <eo:sourceDataType>character varying(30)</eo:sourceDataType>
+    <eo:businessDomain>Products</eo:businessDomain>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="http://example.org/ontology-sales#technologyDomain">
+    <rdfs:label>technology domain</rdfs:label>
+    <rdfs:comment>Technology area or solution domain to which the product belongs.</rdfs:comment>
+    <rdfs:domain rdf:resource="http://example.org/ontology-sales#Product"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <eo:businessDefinition>Technology area or solution domain to which the product belongs.</eo:businessDefinition>
+    <eo:sourceEntity>Product Dimension</eo:sourceEntity>
+    <eo:sourceAttribute>Technology Domain</eo:sourceAttribute>
+    <eo:sourceTable>quotetobooking.dim_product</eo:sourceTable>
+    <eo:sourceColumn>technology_domain</eo:sourceColumn>
+    <eo:sourceDataType>character varying(40)</eo:sourceDataType>
+    <eo:businessDomain>Products</eo:businessDomain>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="http://example.org/ontology-sales#offerType">
+    <rdfs:label>offer type</rdfs:label>
+    <rdfs:comment>Commercial offer classification, such as hardware, SaaS subscription, or software subscription.</rdfs:comment>
+    <rdfs:domain rdf:resource="http://example.org/ontology-sales#Product"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <eo:businessDefinition>Commercial offer classification, such as hardware, SaaS subscription, or software subscription.</eo:businessDefinition>
+    <eo:sourceEntity>Product Dimension</eo:sourceEntity>
+    <eo:sourceAttribute>Offer Type</eo:sourceAttribute>
+    <eo:sourceTable>quotetobooking.dim_product</eo:sourceTable>
+    <eo:sourceColumn>offer_type</eo:sourceColumn>
+    <eo:sourceDataType>character varying(30)</eo:sourceDataType>
+    <eo:businessDomain>Products</eo:businessDomain>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="http://example.org/ontology-sales#businessEntityName">
+    <rdfs:label>business entity</rdfs:label>
+    <rdfs:comment>Internal business unit or portfolio grouping responsible for the product.</rdfs:comment>
+    <rdfs:domain rdf:resource="http://example.org/ontology-sales#Product"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <eo:businessDefinition>Internal business unit or portfolio grouping responsible for the product.</eo:businessDefinition>
+    <eo:sourceEntity>Product Dimension</eo:sourceEntity>
+    <eo:sourceAttribute>Business Entity</eo:sourceAttribute>
+    <eo:sourceTable>quotetobooking.dim_product</eo:sourceTable>
+    <eo:sourceColumn>business_entity</eo:sourceColumn>
+    <eo:sourceDataType>character varying(30)</eo:sourceDataType>
+    <eo:businessDomain>Products</eo:businessDomain>
+  </owl:DatatypeProperty>
+
+  <!-- Datatype Properties: Sales Representative -->
+  <owl:DatatypeProperty rdf:about="http://example.org/ontology-sales#salesRepKey">
+    <rdfs:label>sales representative key</rdfs:label>
+    <rdfs:comment>Unique surrogate key for the sales representative record used to join seller details to booking transactions.</rdfs:comment>
+    <rdfs:domain rdf:resource="http://example.org/ontology-sales#SalesRepresentative"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    <eo:businessDefinition>Unique surrogate key for the sales representative record used to join seller details to booking transactions.</eo:businessDefinition>
+    <eo:sourceEntity>Sales Representative Dimension</eo:sourceEntity>
+    <eo:sourceAttribute>Sales Representative Key</eo:sourceAttribute>
+    <eo:sourceTable>quotetobooking.dim_sales_rep</eo:sourceTable>
+    <eo:sourceColumn>sales_rep_key</eo:sourceColumn>
+    <eo:sourceDataType>integer</eo:sourceDataType>
+    <eo:businessDomain>Sales</eo:businessDomain>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="http://example.org/ontology-sales#repId">
+    <rdfs:label>sales representative identifier</rdfs:label>
+    <rdfs:comment>Business identifier assigned to the sales representative.</rdfs:comment>
+    <rdfs:domain rdf:resource="http://example.org/ontology-sales#SalesRepresentative"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <eo:businessDefinition>Business identifier assigned to the sales representative.</eo:businessDefinition>
+    <eo:sourceEntity>Sales Representative Dimension</eo:sourceEntity>
+    <eo:sourceAttribute>Sales Representative Identifier</eo:sourceAttribute>
+    <eo:sourceTable>quotetobooking.dim_sales_rep</eo:sourceTable>
+    <eo:sourceColumn>rep_id</eo:sourceColumn>
+    <eo:sourceDataType>character varying(20)</eo:sourceDataType>
+    <eo:businessDomain>Sales</eo:businessDomain>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="http://example.org/ontology-sales#repName">
+    <rdfs:label>sales representative name</rdfs:label>
+    <rdfs:comment>Full name of the sales representative associated with the booking.</rdfs:comment>
+    <rdfs:domain rdf:resource="http://example.org/ontology-sales#SalesRepresentative"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <eo:businessDefinition>Full name of the sales representative associated with the booking.</eo:businessDefinition>
+    <eo:sourceEntity>Sales Representative Dimension</eo:sourceEntity>
+    <eo:sourceAttribute>Sales Representative Name</eo:sourceAttribute>
+    <eo:sourceTable>quotetobooking.dim_sales_rep</eo:sourceTable>
+    <eo:sourceColumn>rep_name</eo:sourceColumn>
+    <eo:sourceDataType>character varying(60)</eo:sourceDataType>
+    <eo:businessDomain>Sales</eo:businessDomain>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="http://example.org/ontology-sales#salesRole">
+    <rdfs:label>sales role</rdfs:label>
+    <rdfs:comment>Job role or selling responsibility of the sales representative.</rdfs:comment>
+    <rdfs:domain rdf:resource="http://example.org/ontology-sales#SalesRepresentative"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <eo:businessDefinition>Job role or selling responsibility of the sales representative.</eo:businessDefinition>
+    <eo:sourceEntity>Sales Representative Dimension</eo:sourceEntity>
+    <eo:sourceAttribute>Sales Role</eo:sourceAttribute>
+    <eo:sourceTable>quotetobooking.dim_sales_rep</eo:sourceTable>
+    <eo:sourceColumn>sales_role</eo:sourceColumn>
+    <eo:sourceDataType>character varying(40)</eo:sourceDataType>
+    <eo:businessDomain>Sales</eo:businessDomain>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="http://example.org/ontology-sales#salesTeam">
+    <rdfs:label>sales team</rdfs:label>
+    <rdfs:comment>Sales team or organizational unit to which the sales representative belongs.</rdfs:comment>
+    <rdfs:domain rdf:resource="http://example.org/ontology-sales#SalesRepresentative"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <eo:businessDefinition>Sales team or organizational unit to which the sales representative belongs.</eo:businessDefinition>
+    <eo:sourceEntity>Sales Representative Dimension</eo:sourceEntity>
+    <eo:sourceAttribute>Sales Team</eo:sourceAttribute>
+    <eo:sourceTable>quotetobooking.dim_sales_rep</eo:sourceTable>
+    <eo:sourceColumn>sales_team</eo:sourceColumn>
+    <eo:sourceDataType>character varying(40)</eo:sourceDataType>
+    <eo:businessDomain>Sales</eo:businessDomain>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="http://example.org/ontology-sales#segmentCovered">
+    <rdfs:label>covered segment</rdfs:label>
+    <rdfs:comment>Customer segment or market segment covered by the sales representative.</rdfs:comment>
+    <rdfs:domain rdf:resource="http://example.org/ontology-sales#SalesRepresentative"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <eo:businessDefinition>Customer segment or market segment covered by the sales representative.</eo:businessDefinition>
+    <eo:sourceEntity>Sales Representative Dimension</eo:sourceEntity>
+    <eo:sourceAttribute>Covered Segment</eo:sourceAttribute>
+    <eo:sourceTable>quotetobooking.dim_sales_rep</eo:sourceTable>
+    <eo:sourceColumn>segment_covered</eo:sourceColumn>
+    <eo:sourceDataType>character varying(30)</eo:sourceDataType>
+    <eo:businessDomain>Sales</eo:businessDomain>
+  </owl:DatatypeProperty>
+
+  <!-- Datatype Properties: Booking -->
+  <owl:DatatypeProperty rdf:about="http://example.org/ontology-sales#bookingId">
+    <rdfs:label>booking identifier</rdfs:label>
+    <rdfs:comment>Unique identifier for the booking transaction record.</rdfs:comment>
+    <rdfs:domain rdf:resource="http://example.org/ontology-sales#Booking"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    <eo:businessDefinition>Unique identifier for the booking transaction record.</eo:businessDefinition>
+    <eo:sourceEntity>Bookings Fact</eo:sourceEntity>
+    <eo:sourceAttribute>Booking Identifier</eo:sourceAttribute>
+    <eo:sourceTable>quotetobooking.fact_bookings</eo:sourceTable>
+    <eo:sourceColumn>booking_id</eo:sourceColumn>
+    <eo:sourceDataType>integer</eo:sourceDataType>
+    <eo:businessDomain>Sales Transactions</eo:businessDomain>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="http://example.org/ontology-sales#orderNumber">
+    <rdfs:label>order number</rdfs:label>
+    <rdfs:comment>Business order number associated with the booking transaction.</rdfs:comment>
+    <rdfs:domain rdf:resource="http://example.org/ontology-sales#Booking"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <eo:businessDefinition>Business order number associated with the booking transaction.</eo:businessDefinition>
+    <eo:sourceEntity>Bookings Fact</eo:sourceEntity>
+    <eo:sourceAttribute>Order Number</eo:sourceAttribute>
+    <eo:sourceTable>quotetobooking.fact_bookings</eo:sourceTable>
+    <eo:sourceColumn>order_number</eo:sourceColumn>
+    <eo:sourceDataType>character varying(20)</eo:sourceDataType>
+    <eo:businessDomain>Sales Transactions</eo:businessDomain>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="http://example.org/ontology-sales#orderLineNumber">
+    <rdfs:label>order line number</rdfs:label>
+    <rdfs:comment>Line number within the order identifying the specific booked item or service.</rdfs:comment>
+    <rdfs:domain rdf:resource="http://example.org/ontology-sales#Booking"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    <eo:businessDefinition>Line number within the order identifying the specific booked item or service.</eo:businessDefinition>
+    <eo:sourceEntity>Bookings Fact</eo:sourceEntity>
+    <eo:sourceAttribute>Order Line Number</eo:sourceAttribute>
+    <eo:sourceTable>quotetobooking.fact_bookings</eo:sourceTable>
+    <eo:sourceColumn>order_line_number</eo:sourceColumn>
+    <eo:sourceDataType>integer</eo:sourceDataType>
+    <eo:businessDomain>Sales Transactions</eo:businessDomain>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="http://example.org/ontology-sales#bookingType">
+    <rdfs:label>booking type</rdfs:label>
+    <rdfs:comment>Indicates whether the booking is a new sale or a renewal.</rdfs:comment>
+    <rdfs:domain rdf:resource="http://example.org/ontology-sales#Booking"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <eo:businessDefinition>Indicates whether the booking is a new sale or a renewal.</eo:businessDefinition>
+    <eo:sourceEntity>Bookings Fact</eo:sourceEntity>
+    <eo:sourceAttribute>Booking Type</eo:sourceAttribute>
+    <eo:sourceTable>quotetobooking.fact_bookings</eo:sourceTable>
+    <eo:sourceColumn>booking_type</eo:sourceColumn>
+    <eo:sourceDataType>character varying(15)</eo:sourceDataType>
+    <eo:businessDomain>Sales Transactions</eo:businessDomain>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="http://example.org/ontology-sales#isRenewal">
+    <rdfs:label>renewal indicator</rdfs:label>
+    <rdfs:comment>Indicates whether the booking transaction is a renewal record, typically using 1 for yes and 0 for no.</rdfs:comment>
+    <rdfs:domain rdf:resource="http://example.org/ontology-sales#Booking"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    <eo:businessDefinition>Indicates whether the booking transaction is a renewal record, typically using 1 for yes and 0 for no.</eo:businessDefinition>
+    <eo:sourceEntity>Bookings Fact</eo:sourceEntity>
+    <eo:sourceAttribute>Renewal Indicator</eo:sourceAttribute>
+    <eo:sourceTable>quotetobooking.fact_bookings</eo:sourceTable>
+    <eo:sourceColumn>is_renewal</eo:sourceColumn>
+    <eo:sourceDataType>integer</eo:sourceDataType>
+    <eo:businessDomain>Sales Transactions</eo:businessDomain>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="http://example.org/ontology-sales#quantity">
+    <rdfs:label>quantity</rdfs:label>
+    <rdfs:comment>Number of units, licenses, or items included in the booking line.</rdfs:comment>
+    <rdfs:domain rdf:resource="http://example.org/ontology-sales#Booking"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    <eo:businessDefinition>Number of units, licenses, or items included in the booking line.</eo:businessDefinition>
+    <eo:sourceEntity>Bookings Fact</eo:sourceEntity>
+    <eo:sourceAttribute>Quantity</eo:sourceAttribute>
+    <eo:sourceTable>quotetobooking.fact_bookings</eo:sourceTable>
+    <eo:sourceColumn>quantity</eo:sourceColumn>
+    <eo:sourceDataType>integer</eo:sourceDataType>
+    <eo:businessDomain>Sales Transactions</eo:businessDomain>
+    <eo:metricDefinition>Number of booked units or items for a booking line.</eo:metricDefinition>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="http://example.org/ontology-sales#unitListPriceUSD">
+    <rdfs:label>unit list price usd</rdfs:label>
+    <rdfs:comment>Standard list price per unit in US dollars before discount.</rdfs:comment>
+    <rdfs:domain rdf:resource="http://example.org/ontology-sales#Booking"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    <eo:businessDefinition>Standard list price per unit in US dollars before discount.</eo:businessDefinition>
+    <eo:sourceEntity>Bookings Fact</eo:sourceEntity>
+    <eo:sourceAttribute>Unit List Price USD</eo:sourceAttribute>
+    <eo:sourceTable>quotetobooking.fact_bookings</eo:sourceTable>
+    <eo:sourceColumn>unit_list_price_usd</eo:sourceColumn>
+    <eo:sourceDataType>numeric(12,2)</eo:sourceDataType>
+    <eo:businessDomain>Pricing</eo:businessDomain>
+    <eo:metricDefinition>Unit list price in US dollars before discounts.</eo:metricDefinition>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="http://example.org/ontology-sales#discountPct">
+    <rdfs:label>discount percentage</rdfs:label>
+    <rdfs:comment>Discount rate applied to the booked item relative to list price.</rdfs:comment>
+    <rdfs:domain rdf:resource="http://example.org/ontology-sales#Booking"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    <eo:businessDefinition>Discount rate applied to the booked item relative to list price.</eo:businessDefinition>
+    <eo:sourceEntity>Bookings Fact</eo:sourceEntity>
+    <eo:sourceAttribute>Discount Percentage</eo:sourceAttribute>
+    <eo:sourceTable>quotetobooking.fact_bookings</eo:sourceTable>
+    <eo:sourceColumn>discount_pct</eo:sourceColumn>
+    <eo:sourceDataType>numeric(5,2)</eo:sourceDataType>
+    <eo:businessDomain>Pricing</eo:businessDomain>
+    <eo:metricDefinition>Percentage discount applied relative to list price.</eo:metricDefinition>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="http://example.org/ontology-sales#bookingAmountUSD">
+    <rdfs:label>booking amount usd</rdfs:label>
+    <rdfs:comment>Total booked revenue amount in US dollars after pricing and discount considerations.</rdfs:comment>
+    <rdfs:domain rdf:resource="http://example.org/ontology-sales#Booking"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    <eo:businessDefinition>Total booked revenue amount in US dollars after pricing and discount considerations.</eo:businessDefinition>
+    <eo:sourceEntity>Bookings Fact</eo:sourceEntity>
+    <eo:sourceAttribute>Booking Amount USD</eo:sourceAttribute>
+    <eo:sourceTable>quotetobooking.fact_bookings</eo:sourceTable>
+    <eo:sourceColumn>booking_amount_usd</eo:sourceColumn>
+    <eo:sourceDataType>numeric(14,2)</eo:sourceDataType>
+    <eo:businessDomain>Revenue</eo:businessDomain>
+    <eo:metricDefinition>Total booked revenue amount in US dollars.</eo:metricDefinition>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="http://example.org/ontology-sales#acvUSD">
+    <rdfs:label>annual contract value usd</rdfs:label>
+    <rdfs:comment>Annualized contract value of the booking in US dollars.</rdfs:comment>
+    <rdfs:domain rdf:resource="http://example.org/ontology-sales#Booking"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    <eo:businessDefinition>Annualized contract value of the booking in US dollars.</eo:businessDefinition>
+    <eo:sourceEntity>Bookings Fact</eo:sourceEntity>
+    <eo:sourceAttribute>Annual Contract Value USD</eo:sourceAttribute>
+    <eo:sourceTable>quotetobooking.fact_bookings</eo:sourceTable>
+    <eo:sourceColumn>acv_usd</eo:sourceColumn>
+    <eo:sourceDataType>numeric(14,2)</eo:sourceDataType>
+    <eo:businessDomain>Revenue</eo:businessDomain>
+    <eo:metricDefinition>Annualized contract value in US dollars.</eo:metricDefinition>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="http://example.org/ontology-sales#tcvUSD">
+    <rdfs:label>total contract value usd</rdfs:label>
+    <rdfs:comment>Total contract value of the booking in US dollars across the full contract term.</rdfs:comment>
+    <rdfs:domain rdf:resource="http://example.org/ontology-sales#Booking"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    <eo:businessDefinition>Total contract value of the booking in US dollars across the full contract term.</eo:businessDefinition>
+    <eo:sourceEntity>Bookings Fact</eo:sourceEntity>
+    <eo:sourceAttribute>Total Contract Value USD</eo:sourceAttribute>
+    <eo:sourceTable>quotetobooking.fact_bookings</eo:sourceTable>
+    <eo:sourceColumn>tcv_usd</eo:sourceColumn>
+    <eo:sourceDataType>numeric(14,2)</eo:sourceDataType>
+    <eo:businessDomain>Revenue</eo:businessDomain>
+    <eo:metricDefinition>Total contract value in US dollars over the full term.</eo:metricDefinition>
+  </owl:DatatypeProperty>
+
+  <!-- Restrictions derived from foreign-key semantics -->
+  <owl:Class rdf:about="http://example.org/ontology-sales#Booking">
+    <rdfs:subClassOf>
+      <owl:Restriction>
+        <owl:onProperty rdf:resource="http://example.org/ontology-sales#hasCustomer"/>
+        <owl:someValuesFrom rdf:resource="http://example.org/ontology-sales#Customer"/>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+    <rdfs:subClassOf>
+      <owl:Restriction>
+        <owl:onProperty rdf:resource="http://example.org/ontology-sales#hasProduct"/>
+        <owl:someValuesFrom rdf:resource="http://example.org/ontology-sales#Product"/>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+    <rdfs:subClassOf>
+      <owl:Restriction>
+        <owl:onProperty rdf:resource="http://example.org/ontology-sales#hasPartner"/>
+        <owl:someValuesFrom rdf:resource="http://example.org/ontology-sales#Partner"/>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+    <rdfs:subClassOf>
+      <owl:Restriction>
+        <owl:onProperty rdf:resource="http://example.org/ontology-sales#hasGeography"/>
+        <owl:someValuesFrom rdf:resource="http://example.org/ontology-sales#Geography"/>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+    <rdfs:subClassOf>
+      <owl:Restriction>
+        <owl:onProperty rdf:resource="http://example.org/ontology-sales#hasBookingDate"/>
+        <owl:someValuesFrom rdf:resource="http://example.org/ontology-sales#Date"/>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+    <rdfs:subClassOf>
+      <owl:Restriction>
+        <owl:onProperty rdf:resource="http://example.org/ontology-sales#hasSalesRepresentative"/>
+        <owl:someValuesFrom rdf:resource="http://example.org/ontology-sales#SalesRepresentative"/>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+    <rdfs:subClassOf>
+      <owl:Restriction>
+        <owl:onProperty rdf:resource="http://example.org/ontology-sales#hasContract"/>
+        <owl:someValuesFrom rdf:resource="http://example.org/ontology-sales#Contract"/>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+  </owl:Class>
+
+</rdf:RDF>
